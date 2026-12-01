@@ -7,77 +7,148 @@
   <title>Juegos Jóvenes IBB</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex:wght@400;700&family=Rozha+One&display=swap">
   <style>
-    :root{--bg:#10172d;--panel:#192442;--ink:#f6f8ff;--muted:#c9d5f0;--line:rgba(255,255,255,.12);--gold:#ffcf5a;--mint:#83e4d0}
+    :root{
+      --bg:#10172d;--panel:#192442;--ink:#f6f8ff;--muted:#c9d5f0;
+      --line:rgba(255,255,255,.12);--gold:#ffcf5a;--mint:#83e4d0;
+      --danger-bg:rgba(255,140,161,.16);--danger-ink:#ffb3bf;
+    }
     *{box-sizing:border-box}
+    [hidden]{display:none!important}
     html{color-scheme:dark}
-    body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 7% -5%,#3a4c85 0,transparent 32rem),radial-gradient(circle at 95% 25%,#1d6b70 0,transparent 33rem),var(--bg)}
+    body{
+      margin:0;min-height:100vh;color:var(--ink);
+      font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 7% -5%,#3a4c85 0,transparent 32rem),
+        radial-gradient(circle at 95% 25%,#1d6b70 0,transparent 33rem),
+        var(--bg);
+    }
     button,input,textarea,select{font:inherit}
-    select option{color:#f6f8ff;background:#101a34}
-    button{border:0;cursor:pointer;transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s ease,background .16s,box-shadow .16s}
+    select option,select optgroup{color:#f6f8ff;background:#101a34}
+    button{border:0;cursor:pointer;transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s ease,background .16s,box-shadow .16s,border-color .16s}
     button:hover:not(:disabled){filter:brightness(1.09);transform:translateY(-1px)}
     button:active:not(:disabled){transform:scale(.95)!important}
-    button:disabled{cursor:not-allowed;opacity:.45}
-    .app{width:min(1160px,calc(100% - 30px));margin:auto;padding:38px 0 64px}
-    header{text-align:center;margin-bottom:28px}
+    button:disabled{cursor:not-allowed;opacity:.42;transform:none!important;filter:none!important}
+
+    .app{width:min(1160px,calc(100% - 30px));margin:auto;padding:34px 0 64px;transition:width .25s ease}
+    header{text-align:center;margin-bottom:24px}
     .eyebrow{margin:0 0 6px;color:var(--mint);font-size:.8rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
     h1{margin:0;font-family:"Ryan Haskins","Rozha One",Georgia,serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:400;letter-spacing:.01em}
+
+    .header-tools{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .tool-pill{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:.82rem;font-weight:800}
+    .tool-pill:hover:not(:disabled){color:var(--ink);border-color:rgba(255,255,255,.26)}
+    .tool-pill.active{color:#14203a;background:var(--mint);border-color:var(--mint)}
+    .tool-pill.gold-active{color:#172039;background:var(--gold);border-color:var(--gold)}
+    .reset-all{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;color:var(--danger-ink);background:var(--danger-bg);font-size:.82rem;font-weight:800;border:1px solid rgba(255,140,161,.24)}
+
     .tabs{display:flex;justify-content:center;gap:8px;overflow:auto;padding:0 0 8px;margin-bottom:26px;border-bottom:1px solid var(--line)}
     .tab{flex:0 0 auto;padding:11px 18px;color:var(--muted);background:transparent;border-radius:10px;font-weight:800;transition:color .18s,background .18s}
     .tab.active{color:#172039;background:var(--gold)}
     .view{display:none}
     .view.active{display:block;animation:fade .28s cubic-bezier(.2,.8,.2,1)}
+
     .card{background:rgba(25,36,66,.88);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.16)}
-    .game-banner{position:relative;overflow:hidden;min-height:175px;padding:32px 28px;margin-bottom:24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(105deg,rgba(255,207,90,.21),rgba(131,228,208,.13),rgba(196,164,255,.12))}
+    .game-banner{position:relative;overflow:hidden;min-height:170px;padding:30px 28px;margin-bottom:24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(105deg,rgba(255,207,90,.21),rgba(131,228,208,.13),rgba(196,164,255,.12))}
     .game-banner::before,.game-banner::after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.13);border-radius:38% 62% 57% 43%/46% 42% 58% 54%;transform:rotate(25deg)}
     .game-banner::before{left:-80px;top:-118px}
     .game-banner::after{right:-74px;bottom:-135px}
     .game-banner>*{position:relative}
     .game-banner .eyebrow{margin:0 0 10px;font-family:inherit;font-size:.84rem;letter-spacing:.16em}
-    .game-banner h2{margin:6px 0 14px;font-family:Caudex,Georgia,serif;font-size:clamp(2.1rem,6vw,4.3rem);line-height:1.14;color:var(--gold);text-shadow:0 6px 24px rgba(255,207,90,.2);letter-spacing:-.055em}
+    .game-banner h2{margin:6px 0 12px;font-family:Caudex,Georgia,serif;font-size:clamp(2.1rem,6vw,4.2rem);line-height:1.14;color:var(--gold);text-shadow:0 6px 24px rgba(255,207,90,.2);letter-spacing:-.055em}
     .game-banner p:last-child{max-width:760px;margin:0;color:#d8e4fc;font-family:Caudex,Georgia,serif;font-size:1.14rem;line-height:1.55}
-    .controls{display:flex;align-items:stretch;justify-content:space-between;gap:18px;padding:18px 22px;margin-bottom:24px;flex-wrap:wrap}
+
+    .controls{display:flex;align-items:stretch;justify-content:space-between;gap:18px;padding:18px 22px;margin-bottom:22px;flex-wrap:wrap}
     .controls-copy h2,.section-title{margin:0;font-size:1.22rem;font-weight:850;color:#ffffff}
     .controls-copy p{margin:4px 0 0;color:var(--muted);font-size:.93rem;line-height:1.4}
-    .control-groups{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-    .control-box{min-width:150px;padding:8px 13px;border-radius:14px;background:rgba(5,12,31,.36);border:1px solid var(--line)}
+    .control-groups{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .control-box{min-width:146px;padding:8px 13px;border-radius:14px;background:rgba(5,12,31,.36);border:1px solid var(--line)}
     .control-box label{display:block;margin:0 0 4px;color:var(--muted);font-size:.76rem;font-weight:800;letter-spacing:.02em}
-    .control-box select{width:100%;padding:0;background:transparent;border:0;outline:0;color:var(--ink);font-weight:850}
+    .control-box select{width:100%;padding:0;background:transparent;border:0;outline:0;color:var(--ink);font-weight:850;cursor:pointer}
+
+    .preset-box{min-width:236px;border-color:rgba(255,207,90,.32);background:rgba(255,207,90,.05)}
+    .preset-box label{color:var(--gold);font-weight:850}
+    .preset-controls{display:flex;align-items:center;gap:6px}
+    .preset-controls select{flex:1;min-width:0}
+    .preset-btn{width:29px;height:29px;padding:0;border-radius:8px;display:grid;place-items:center;font-size:.86rem;background:#3a496c;color:var(--ink);flex-shrink:0}
+    .preset-btn.save{background:rgba(131,228,208,.18);color:var(--mint);border:1px solid rgba(131,228,208,.3)}
+    .preset-btn.save:hover{background:var(--mint);color:#14203a}
+    .preset-btn.io{background:rgba(255,207,90,.16);color:var(--gold);border:1px solid rgba(255,207,90,.3)}
+    .preset-btn.io:hover{background:var(--gold);color:#14203a}
+    .preset-btn.del{background:var(--danger-bg);color:var(--danger-ink);border:1px solid rgba(255,140,161,.3)}
+    .preset-btn.del:hover{background:#ff8ca1;color:#14203a}
+
     .stepper{display:flex;align-items:center;gap:9px}
     .stepper button{width:29px;height:29px;padding:0;border-radius:8px;color:var(--ink);background:#3a496c;font-size:1.2rem;font-weight:900}
-    .stepper input{width:38px;padding:0;border:0;outline:0;background:transparent;text-align:center;color:var(--gold);font-weight:900}
+    .stepper input{width:50px;padding:0;border:0;outline:0;background:transparent;text-align:center;color:var(--gold);font-weight:900}
+    .stepper input:focus{box-shadow:none}
     .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+    .quick-timer-panel{margin-bottom:22px;padding:18px 22px;animation:activityIn .32s cubic-bezier(.2,.9,.2,1)}
+    .quick-timer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .quick-timer-head h3{margin:0;font-size:1.05rem;font-weight:850;color:#ffffff}
+    .timer-presets{display:flex;gap:6px;flex-wrap:wrap}
+    .timer-chip{padding:6px 10px;border-radius:8px;font-size:.78rem;font-weight:850;color:var(--muted);background:rgba(255,255,255,.07);border:1px solid var(--line)}
+    .timer-chip:hover{color:#14203a;background:var(--gold);border-color:var(--gold)}
+
     .teams{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-    .team{flex:0 0 calc((100% - 36.5px) / 3);max-width:calc((100% - 36.5px) / 3);min-width:0;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;min-height:296px;padding:24px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(145deg,color-mix(in srgb,var(--team) 16%,#192442),#192442);transition:transform .2s ease,box-shadow .2s ease}
+    .team{
+      flex:0 0 calc((100% - 36.5px) / 3);max-width:calc((100% - 36.5px) / 3);
+      min-width:0;position:relative;isolation:isolate;overflow:hidden;
+      min-height:298px;padding:24px 20px;text-align:center;
+      display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+      background:linear-gradient(145deg,color-mix(in srgb,var(--team) 16%,#192442),#192442);
+      transition:transform .2s ease,box-shadow .2s ease;
+      animation:teamIn .4s cubic-bezier(.16,1,.3,1) both;
+      animation-delay:calc(var(--team-idx, 0) * .055s);
+    }
     .team:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.22)}
     .teams.count-2 .team{flex:0 0 min(420px,calc(50% - 12px));max-width:min(420px,calc(50% - 12px))}
     .team::before,.team::after{content:"";z-index:-1;position:absolute;background:var(--team);opacity:.13}
     .team::before{width:185px;height:95px;top:-34px;left:-46px;border-radius:55% 45% 76% 24%/50% 45% 55% 50%;transform:rotate(17deg)}
     .team::after{width:155px;height:155px;right:-70px;bottom:-70px;border-radius:39% 61% 43% 57%/61% 48% 52% 39%;transform:rotate(-19deg)}
-    .team-name{width:min(100%,220px);padding:6px 10px;border:0;border-bottom:2px solid transparent;border-radius:8px;outline:0;background:rgba(0,0,0,.2);text-align:center;color:var(--ink);font-size:1.25rem;font-weight:900;margin-bottom:8px;text-overflow:ellipsis;transition:border-color .2s,background .2s}
-    .team-name:focus{border-color:var(--team);background:rgba(0,0,0,.36)}
-    .score-wrap{position:relative;min-height:108px;display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 14px}
-    .score{display:inline-block;color:var(--team);font-size:5.35rem;line-height:1;font-weight:950;letter-spacing:-.1em;text-shadow:0 5px 22px color-mix(in srgb,var(--team) 30%,transparent);transition:transform .2s}
-    .score-pop{position:absolute;top:-8px;left:50%;transform:translateX(-50%);pointer-events:none;color:var(--team);font-size:1.9rem;font-weight:950;text-shadow:0 0 16px var(--team);animation:scorePop .75s cubic-bezier(.15,.78,.22,1) forwards;z-index:10}
-    .team.score-hit .score{animation:scorePulse .65s ease}
+
+    .team-head{display:flex;align-items:center;justify-content:center;gap:6px;width:min(100%,242px);margin-bottom:8px;padding:4px 7px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);border-bottom:2px solid transparent;transition:border-color .2s,background .2s}
+    .team-head:focus-within{border-bottom-color:var(--team);background:rgba(0,0,0,.36)}
+    .team-emoji{width:32px;height:32px;padding:0;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font-size:1.1rem;line-height:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:var(--ink)}
+    .team-emoji.empty{font-size:.82rem;color:var(--muted)}
+    .team-emoji:hover{border-color:var(--team)}
+    .team-name{flex:1;min-width:0;padding:4px 6px;border:0;border-radius:6px;outline:0;background:transparent;text-align:left;color:var(--ink);font-size:1.18rem;font-weight:900;text-overflow:ellipsis}
+    .team-name:focus{box-shadow:none}
+
+    .score-wrap{position:relative;min-height:108px;display:flex;align-items:center;justify-content:center;width:100%;margin:6px 0 12px}
+    .score{display:inline-block;color:var(--team);font-size:clamp(3.5rem,5vw,5.1rem);line-height:1;font-weight:950;letter-spacing:-.06em;text-shadow:0 5px 22px color-mix(in srgb,var(--team) 30%,transparent);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+    .score.wide-score{font-size:clamp(2.6rem,3.9vw,4.1rem);letter-spacing:-.04em}
+    .score.ultra-score{font-size:clamp(2rem,3.1vw,3.1rem);letter-spacing:-.03em}
+    .score-pop{position:absolute;top:-8px;left:50%;transform:translateX(-50%);pointer-events:none;color:var(--team);font-size:1.85rem;font-weight:950;text-shadow:0 2px 14px color-mix(in srgb,var(--team) 40%,transparent);animation:scorePop .75s cubic-bezier(.16,1,.3,1) forwards;z-index:10}
+    .team.score-hit{box-shadow:0 0 22px color-mix(in srgb,var(--team) 28%,transparent),0 12px 30px rgba(0,0,0,.22)}
+    .team.score-hit .score{animation:scorePulse .55s cubic-bezier(.2,.8,.2,1)}
+
     .point-controls{display:flex;align-items:center;justify-content:center;gap:15px;margin-bottom:4px}
-    .round{width:49px;height:49px;padding:0;border-radius:15px;font-size:1.7rem;font-weight:900}
+    .round{width:49px;height:49px;padding:0;border-radius:15px;font-size:1.7rem;font-weight:900;transition:transform .14s cubic-bezier(.2,.8,.2,1),filter .14s ease,box-shadow .16s ease}
+    .round:active:not(:disabled){transform:scale(.88)!important}
     .minus{color:var(--ink);background:#374664}
     .plus{color:#14203a;background:var(--team);box-shadow:0 7px 16px color-mix(in srgb,var(--team) 25%,transparent)}
     .control-caption{margin:9px 0 0;color:var(--muted);font-size:.84rem;font-weight:700;letter-spacing:.02em}
+
     .action-row{display:flex;justify-content:center;gap:14px;margin:28px auto 0;flex-wrap:wrap}
     .finish{display:block;margin:0;padding:15px 26px;border-radius:13px;color:#172039;background:var(--gold);font-weight:900}
     .undo-btn{background:#374664;color:var(--ink)}
     .undo-btn:disabled{background:#2a3450}
-    .reset-all{margin:12px auto 0;display:block;padding:9px 16px;border-radius:10px;color:#ffb3bf;background:rgba(255,140,161,.15);font-size:.82rem;font-weight:800;border:1px solid rgba(255,140,161,.2)}
+
     .history{margin-top:26px;padding:22px}
     .history-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
     .history-head p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+    .history-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .goal-select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(5,12,31,.42);color:var(--ink);font-size:.86rem;font-weight:800;cursor:pointer;outline:0}
+    .goal-select:focus{border-color:var(--mint)}
     .final-game{padding:12px 16px;border-radius:10px;color:#14203a;background:var(--mint);font-weight:900}
     .round-list{display:grid;gap:10px;margin-top:18px}
     .round-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(7,13,31,.32)}
     .round-item b{font-size:.96rem;font-weight:850;color:#ffffff}
     .round-item span{color:#dbe4fa;font-size:.9rem;font-weight:600;text-align:right}
     .empty-history{margin:18px 0 0;color:var(--muted);font-size:.94rem}
+
     .form-card{padding:26px}
     .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     label{display:block;margin-bottom:8px;color:var(--muted);font-size:.92rem;font-weight:800}
@@ -90,7 +161,8 @@
     .small-button{padding:9px 13px;border-radius:9px;color:var(--ink);background:#364465;font-weight:800}
     .item{display:grid;grid-template-columns:1fr 1fr 38px;gap:10px;align-items:start;margin-top:10px}
     .item.idea{grid-template-columns:1fr 38px}
-    .delete{width:38px;height:40px;padding:0;border-radius:9px;color:#ffb3bf;background:rgba(255,140,161,.17);font-size:1.25rem}
+    .delete{width:38px;height:40px;padding:0;border-radius:9px;color:var(--danger-ink);background:var(--danger-bg);font-size:1.25rem}
+
     .random-layout{display:flex;flex-direction:column;gap:20px}
     .random-layout .card{padding:24px}
     .random-layout textarea{min-height:210px}
@@ -107,16 +179,18 @@
     .draw-progress span{display:block;width:0;height:100%;border-radius:inherit;background:var(--gold)}
     .draw-area.rolling .draw-progress span{width:100%;transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
     .cycle{color:var(--muted);font-size:.94rem;font-weight:750;margin:6px 0 0;line-height:1.45}
+
     .activity-zone{margin-top:20px;padding:24px;animation:activityIn .46s cubic-bezier(.2,.9,.2,1)}
-    .activity-zone[hidden]{display:none}
     .activity-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
     .activity-head p{margin:5px 0 0;color:var(--muted);font-size:.93rem}
+
     .timer-box{min-width:332px;margin:0 auto 20px;padding:14px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(140deg,rgba(5,12,31,.5),rgba(41,57,94,.47));box-shadow:inset 0 1px rgba(255,255,255,.07);transition:border-color .3s,box-shadow .3s}
+    .quick-timer-panel .timer-box{margin:0}
     .timer-box.running{border-color:var(--gold);box-shadow:0 0 20px rgba(255,207,90,.15),inset 0 1px rgba(255,255,255,.1)}
-    .timer-top{display:flex;align-items:center;justify-content:center;gap:12px}
-    .timer-display{color:var(--gold);font-variant-numeric:tabular-nums;font-size:1.75rem;font-weight:950;letter-spacing:.03em}
+    .timer-top{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+    .timer-display{color:var(--gold);font-variant-numeric:tabular-nums;font-size:1.75rem;font-weight:950;letter-spacing:.03em;min-width:86px;text-align:center}
     .timer-settings{display:flex;align-items:center;gap:9px}
-    .timer-input{width:52px!important;min-height:42px!important;padding:8px!important;border-radius:10px!important;font-size:1.04rem!important;font-weight:900;text-align:center}
+    .timer-input{width:54px!important;min-height:42px!important;padding:8px!important;border-radius:10px!important;font-size:1.04rem!important;font-weight:900;text-align:center}
     .timer-box label{margin:0;color:var(--muted);font-size:.76rem;font-weight:800}
     .timer-start,.questions-reset{min-height:42px;padding:9px 13px;border-radius:10px;font-weight:900}
     .timer-start{color:#14203a;background:var(--mint)}
@@ -124,6 +198,7 @@
     .questions-reset:hover{background:#495a80}
     .timer-progress{height:7px;overflow:hidden;margin-top:12px;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
     .timer-progress span{display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--mint),var(--gold));transition:none}
+
     .question-grid,.option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
     .question-card,.option-card{position:relative;overflow:hidden;padding:16px 18px;text-align:left;border:1px solid var(--line);border-radius:15px;background:rgba(5,12,31,.28);animation:cardIn .36s both;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
     .question-card:hover,.option-card:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28);box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -141,45 +216,88 @@
     .option-card.used{border-color:var(--mint);background:rgba(131,228,208,.12)}
     .option-card.used p{color:var(--mint)}
     .option-card.used .idea-check{color:#14203a;border-color:var(--mint);background:var(--mint);box-shadow:0 0 0 4px rgba(131,228,208,.14)}
+
     dialog{width:min(480px,calc(100% - 28px));padding:30px;color:var(--ink);text-align:center;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 22px 75px rgba(0,0,0,.53)}
     dialog::backdrop{background:rgba(3,7,20,.76);backdrop-filter:blur(6px);animation:fade .25s ease}
     dialog[open]{animation:dialogIn .4s cubic-bezier(.16,1,.3,1)}
     dialog h2{margin:4px 0 8px;font-size:1.85rem;letter-spacing:-.04em}
     dialog p{margin:0 0 20px;color:var(--muted);font-size:1rem}
-    .winner{margin:20px 0;color:var(--gold);font-size:2.1rem;line-height:1.15;font-weight:950;animation:winnerPop .55s cubic-bezier(.17,.89,.32,1.2)}
+    .winner{margin:20px 0;color:var(--gold);font-size:2.05rem;line-height:1.15;font-weight:950;animation:winnerPop .55s cubic-bezier(.17,.89,.32,1.2)}
+    .dialog-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
     .close{padding:11px 18px;border-radius:10px;color:var(--ink);background:#374664;font-weight:850}
-    .new-game{margin-left:8px;color:#14203a;background:var(--mint)}
-    .btn-tiebreak{background:var(--gold);color:#14203a;font-weight:900;margin-left:6px}
-    .tiebreak-dialog{width:min(620px,calc(100% - 24px));padding:28px 22px}
-    .tiebreak-teams{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:20px 0}
-    .tiebreak-card{flex:1 1 160px;max-width:240px;min-height:195px;padding:18px;border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--team) 18%,#192442),#192442);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;transition:transform .2s ease,box-shadow .2s ease}
-    .tiebreak-card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
-    .tiebreak-name{font-weight:900;font-size:1.18rem;color:var(--team);margin-bottom:6px}
-    .tiebreak-score{font-size:3.6rem;font-weight:950;line-height:1;color:var(--team);text-shadow:0 4px 18px color-mix(in srgb,var(--team) 30%,transparent)}
+    .new-game{color:#14203a;background:var(--mint)}
+    .btn-tiebreak{background:var(--gold);color:#14203a;font-weight:900}
+
+    .tiebreak-dialog{width:min(680px,calc(100% - 24px));padding:26px 22px}
+    .tiebreak-teams{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+    .tiebreak-card{flex:1 1 175px;max-width:240px;min-height:220px;padding:16px;border-radius:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--team) 18%,#192442),#192442);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;position:relative;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .tiebreak-card.leading{border-color:var(--team);box-shadow:0 0 18px color-mix(in srgb,var(--team) 26%,transparent)}
+    .tiebreak-name{font-weight:900;font-size:1.12rem;color:var(--team);overflow-wrap:anywhere}
+    .tiebreak-score{font-size:3.2rem;font-weight:950;line-height:1;color:var(--team);text-shadow:0 4px 18px color-mix(in srgb,var(--team) 30%,transparent)}
+    .tiebreak-direct{width:100%;padding:8px 10px;border-radius:10px;font-size:.82rem;font-weight:900;color:#14203a;background:color-mix(in srgb,var(--team) 85%,#fff)}
+    .tiebreak-bonus-opt{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:2px auto 14px;padding:9px 14px;border-radius:11px;background:rgba(5,12,31,.38);border:1px solid var(--line);color:var(--ink);font-size:.88rem;font-weight:750;cursor:pointer}
+    .tiebreak-bonus-opt input{width:17px;height:17px;margin:0;accent-color:var(--mint);cursor:pointer}
+    .tiebreak-hint{margin:0 0 14px!important;font-size:.86rem!important;color:var(--muted)!important}
     .tiebreak-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
-    .tie-alert{margin-top:18px;padding:15px;border-radius:14px;background:rgba(255,207,90,.12);border:1px solid var(--gold);animation:activityIn .3s ease}
-    .tie-alert p{margin:0 0 10px;color:var(--gold);font-weight:850;font-size:.95rem}
-    .tie-alert-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .tie-alert{margin:0 0 16px;padding:14px;border-radius:14px;background:rgba(255,207,90,.12);border:1px solid var(--gold);animation:activityIn .3s ease}
+    .tie-alert p{margin:0 0 10px;color:var(--gold);font-weight:850;font-size:.93rem}
+    .tie-alert-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+    .preset-dialog{width:min(450px,calc(100% - 28px));padding:26px 22px}
+    .transfer-actions{display:grid;gap:12px;margin-top:16px}
+    .transfer-btn{width:100%;padding:13px 16px;border-radius:12px;font-weight:850;display:flex;align-items:center;justify-content:center;gap:8px}
+    .transfer-btn.primary{background:var(--mint);color:#14203a}
+    .transfer-btn.gold{background:var(--gold);color:#172039}
+    .transfer-btn.secondary{background:#374664;color:var(--ink)}
+
+    .emoji-dialog{width:min(380px,calc(100% - 28px));padding:22px}
+    .emoji-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+    .emoji-opt{height:52px;border-radius:13px;font-size:1.55rem;background:rgba(5,12,31,.4);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+    .emoji-opt:hover{border-color:var(--gold);background:rgba(255,207,90,.12)}
+    .emoji-opt.clear{font-size:.82rem;font-weight:800;grid-column:1 / -1;height:40px;color:var(--muted)}
+
+    .shortcuts-list{display:grid;gap:9px;margin:16px 0 20px;text-align:left}
+    .shortcut-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:11px;background:rgba(5,12,31,.36);border:1px solid var(--line);font-size:.9rem}
+    .shortcut-row kbd{padding:4px 8px;border-radius:7px;background:#2b3a5c;border:1px solid rgba(255,255,255,.18);color:var(--gold);font-family:inherit;font-size:.8rem;font-weight:850;white-space:nowrap}
+
+    .tv-exit{display:none;position:fixed;top:14px;right:14px;z-index:900;padding:9px 14px;border-radius:99px;background:rgba(25,36,66,.92);color:var(--ink);border:1px solid var(--line);font-size:.82rem;font-weight:850;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .tv-exit:hover{border-color:var(--gold);color:var(--gold)}
+    body.projector-mode .tv-exit{display:inline-flex;align-items:center;gap:6px}
+    body.projector-mode header,body.projector-mode .tabs,body.projector-mode .controls,body.projector-mode .history{display:none!important}
+    body.projector-mode .app{width:min(1320px,calc(100% - 36px));padding:56px 0 40px}
+    body.projector-mode .game-banner{min-height:140px;padding:24px;margin-bottom:22px}
+    body.projector-mode .team{min-height:330px}
+    body.projector-mode .score{font-size:clamp(4rem,6.5vw,6.2rem)}
+    body.projector-mode .score.wide-score{font-size:clamp(3.1rem,5vw,4.8rem)}
+    body.projector-mode .score.ultra-score{font-size:clamp(2.3rem,3.8vw,3.6rem)}
+
+    #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);padding:11px 18px;border-radius:99px;background:#192442;color:var(--ink);border:1px solid var(--mint);box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:.88rem;font-weight:800;opacity:0;pointer-events:none;z-index:9500;transition:opacity .22s ease,transform .22s ease}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
     @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-    @keyframes scorePop{0%{opacity:0;transform:translate(-50%,16px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.18)}100%{opacity:0;transform:translate(-50%,-38px) scale(1.3)}}
-    @keyframes scorePulse{0%{transform:scale(1)}50%{transform:scale(1.18);filter:brightness(1.35)}100%{transform:scale(1)}}
+    @keyframes teamIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+    @keyframes scorePop{0%{opacity:0;transform:translate(-50%,14px) scale(.6)}22%{opacity:1;transform:translate(-50%,-2px) scale(1.15)}68%{opacity:.95;transform:translate(-50%,-22px) scale(1.04)}100%{opacity:0;transform:translate(-50%,-42px) scale(.92)}}
+    @keyframes scorePulse{0%{transform:scale(1)}40%{transform:scale(1.11);filter:brightness(1.16)}100%{transform:scale(1);filter:none}}
     @keyframes dialogIn{from{opacity:0;transform:translateY(24px) scale(.92)}to{opacity:1;transform:none}}
     @keyframes winnerPop{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.12)}100%{transform:scale(1)}}
     @keyframes drift{50%{transform:rotate(38deg) scale(1.09)}}
-    @keyframes rollText{0%{transform:translateY(3px) scale(.97);filter:blur(1px) brightness(1.2)}50%{transform:translateY(-3px) scale(1.03);filter:brightness(1.4)}100%{transform:translateY(3px) scale(.97);filter:blur(1px) brightness(1.2)}}
+    @keyframes rollText{0%{transform:translateY(3px) scale(.97);filter:blur(1px) brightness(1.18)}50%{transform:translateY(-3px) scale(1.03);filter:brightness(1.3)}100%{transform:translateY(3px) scale(.97);filter:blur(1px) brightness(1.18)}}
     @keyframes rollSuccess{0%{transform:scale(.7);opacity:.4}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
     @keyframes activityIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
     @keyframes cardIn{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
     @keyframes answerIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
     @media(max-width:680px){
-      .app{width:min(100% - 20px,1160px);padding-top:26px}
+      .app{width:min(100% - 20px,1160px);padding-top:24px}
       .tabs{justify-content:flex-start}
       .controls{padding:16px}
-      .controls-copy{width:100%}
-      .control-groups{width:100%;justify-content:space-between}
+      .controls-copy,.control-groups,.draw-buttons,.finish{width:100%}
+      .control-groups{justify-content:space-between}
       .control-box{flex:1;min-width:135px}
+      .preset-box{min-width:100%}
       .teams{display:grid;grid-template-columns:1fr;gap:16px}
-      .team,.teams.count-2 .team{flex:none!important;max-width:100%!important;width:100%!important}
+      .team,.teams.count-2 .team{flex:none!important;max-width:100%!important;width:100%!important;animation-delay:0s!important}
       .grid-two{grid-template-columns:1fr}
       .form-card,.random-layout .card{padding:17px}
       .item{grid-template-columns:1fr 38px}
@@ -187,87 +305,1221 @@
       .item button{grid-column:2;grid-row:1 / span 2}
       .item.idea button{grid-row:auto}
       .game-banner{padding:22px 18px}
-      .game-banner h2{font-size:2.5rem}
-      .team-name{font-size:1.15rem}
-      .score{font-size:5rem}
+      .game-banner h2{font-size:2.4rem}
+      .team-name{font-size:1.12rem}
+      .score{font-size:4.5rem}
+      .score.wide-score{font-size:3.6rem}
+      .score.ultra-score{font-size:2.9rem}
       .history{padding:18px}
       .round-item{align-items:flex-start;flex-direction:column;gap:4px}
       .round-item span{text-align:left}
-      .finish{width:100%}
       .timer-box{width:100%;min-width:0}
       .timer-top{align-items:center;flex-direction:column}
       .timer-settings{width:100%;justify-content:space-between}
       .timer-input{width:56px!important;min-height:46px!important}
-      .activity-zone{padding:18px}
-      .draw-buttons{width:100%}
+      .activity-zone,.quick-timer-panel{padding:18px}
       .draw-buttons button{flex:1}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas" hidden aria-hidden="true"></canvas>
+  <button id="exitTvBtn" class="tv-exit" type="button" aria-label="Salir de Modo TV">✕ Salir Modo TV</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <main class="app">
-    <header><p class="eyebrow">Marcador de puntajes</p><h1>Juegos Jóvenes IBB</h1><button id="resetAll" class="reset-all">🗑 Reiniciar todo</button></header>
-    <nav class="tabs" aria-label="Secciones"><button class="tab active" data-view="scoreboard">Puntajes</button><button class="tab" data-view="game">Juego</button><button class="tab" data-view="randomizer">Randomizador</button></nav>
+    <header>
+      <p class="eyebrow">Marcador de puntajes</p>
+      <h1>Juegos Jóvenes IBB</h1>
+      <div class="header-tools">
+        <button id="toggleTimerBtn" class="tool-pill" type="button">⏱️ Cronómetro</button>
+        <button id="toggleTvBtn" class="tool-pill" type="button">📺 Modo TV</button>
+        <button id="toggleSoundBtn" class="tool-pill" type="button">🔊 Sonido</button>
+        <button id="shortcutsBtn" class="tool-pill" type="button">⌨️ Atajos</button>
+        <button id="resetAll" class="reset-all" type="button">🗑 Reiniciar todo</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-view="scoreboard">Puntajes</button>
+      <button class="tab" data-view="game">Juego</button>
+      <button class="tab" data-view="randomizer">Randomizador</button>
+    </nav>
+
     <section id="scoreboard" class="view active">
-      <div class="card controls"><div class="controls-copy"><h2>Equipos y puntajes</h2><p>Usa el valor de victoria para sumar o restar puntos rápidamente.</p></div><div class="control-groups"><div class="control-box"><label for="teamCount">Cantidad de equipos</label><select id="teamCount"><option value="2">2 equipos</option><option value="3">3 equipos</option><option value="4">4 equipos</option><option value="5">5 equipos</option><option value="6">6 equipos</option></select></div><div class="control-box"><label for="roundPoints">Puntos por victoria</label><div class="stepper"><button type="button" data-points="-1" aria-label="Disminuir puntos">−</button><input id="roundPoints" type="number" min="1" max="99" value="1" inputmode="numeric"><button type="button" data-points="1" aria-label="Aumentar puntos">+</button></div></div></div></div>
-      <div class="card game-banner"><p class="eyebrow">Juego actual</p><h2 id="currentGameTitle">Tu próximo juego</h2><p id="currentGameDescription">Configura el título y las instrucciones desde la pestaña “Juego”.</p></div>
+      <div class="card controls">
+        <div class="controls-copy">
+          <h2>Equipos y puntajes</h2>
+          <p>Usa el valor de victoria para sumar o restar puntos rápidamente.</p>
+        </div>
+        <div class="control-groups">
+          <div class="control-box preset-box">
+            <label for="gamePreset">⚡ Preset de juego</label>
+            <div class="preset-controls">
+              <select id="gamePreset">
+                <option value="">Seleccionar juego...</option>
+                <optgroup label="Presets de fábrica">
+                  <option value="camp">🏕️ Desafío de Campamento</option>
+                  <option value="duel">⚔️ Duelo Directo (1 vs 1)</option>
+                </optgroup>
+                <optgroup id="customPresetsGroup" label="Mis presets guardados"></optgroup>
+              </select>
+              <button type="button" id="savePresetBtn" class="preset-btn save" title="Guardar juego actual como preset" aria-label="Guardar juego actual como preset">💾</button>
+              <button type="button" id="transferPresetBtn" class="preset-btn io" title="Exportar o importar presets (.json)" aria-label="Exportar o importar presets">⇅</button>
+              <button type="button" id="deletePresetBtn" class="preset-btn del" title="Eliminar preset seleccionado" aria-label="Eliminar preset seleccionado" hidden>🗑️</button>
+            </div>
+          </div>
+          <div class="control-box">
+            <label for="teamCount">Cantidad de equipos</label>
+            <select id="teamCount">
+              <option value="2">2 equipos</option><option value="3">3 equipos</option>
+              <option value="4">4 equipos</option><option value="5">5 equipos</option>
+              <option value="6">6 equipos</option>
+            </select>
+          </div>
+          <div class="control-box">
+            <label for="roundPoints">Puntos por victoria</label>
+            <div class="stepper">
+              <button type="button" id="stepPointsDown" data-points="-10" aria-label="Disminuir puntos">−</button>
+              <input id="roundPoints" type="number" min="5" step="5" max="1000" value="10" inputmode="numeric">
+              <button type="button" data-points="10" aria-label="Aumentar puntos">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="quickTimerZone" class="card quick-timer-panel" hidden>
+        <div class="quick-timer-head">
+          <h3>⏱️ Cronómetro de prueba</h3>
+          <div class="timer-presets">
+            <button type="button" class="timer-chip" data-qt-sec="30">30s</button>
+            <button type="button" class="timer-chip" data-qt-sec="60">1:00</button>
+            <button type="button" class="timer-chip" data-qt-sec="90">1:30</button>
+            <button type="button" class="timer-chip" data-qt-sec="120">2:00</button>
+            <button type="button" class="timer-chip" data-qt-sec="180">3:00</button>
+          </div>
+        </div>
+        <div class="timer-box" id="quickTimerBox">
+          <div class="timer-top">
+            <span id="qTimerDisplay" class="timer-display">01:00</span>
+            <div class="timer-settings">
+              <label>Min<input id="qTimerMinutes" class="timer-input" type="number" min="0" max="15" inputmode="numeric" value="1"></label>
+              <label>Seg<input id="qTimerSeconds" class="timer-input" type="number" min="0" max="59" inputmode="numeric" value="0"></label>
+              <button id="qStartTimer" class="timer-start" type="button">Iniciar</button>
+              <button id="qResetTimer" class="questions-reset" type="button" title="Reiniciar cronómetro" aria-label="Reiniciar cronómetro">↻</button>
+            </div>
+          </div>
+          <div class="timer-progress" aria-label="Progreso del cronómetro"><span id="qTimerProgress" style="width:100%"></span></div>
+        </div>
+      </section>
+
+      <div class="card game-banner">
+        <p class="eyebrow">Juego actual</p>
+        <h2 id="currentGameTitle">Tu próximo juego</h2>
+        <p id="currentGameDescription">Configura el título y las instrucciones desde la pestaña “Juego”.</p>
+      </div>
+
       <div id="teams" class="teams"></div>
-      <div class="action-row"><button id="undoBtn" class="finish undo-btn" disabled>↩ Deshacer</button><button id="finishRound" class="finish">🏁 Finalizar ronda</button></div>
-      <section class="card history"><div class="history-head"><div><h2 class="section-title">Historial de rondas</h2><p id="historyHelp">Finaliza 3 rondas para habilitar el ganador del juego.</p></div><button id="finishGame" class="final-game" disabled>🏆 Finalizar juego</button></div><div id="roundList"></div></section>
+
+      <div class="action-row">
+        <button id="undoBtn" class="finish undo-btn" disabled>↩ Deshacer</button>
+        <button id="finishRound" class="finish">🏁 Finalizar ronda</button>
+      </div>
+
+      <section class="card history">
+        <div class="history-head">
+          <div>
+            <h2 class="section-title">Historial de rondas</h2>
+            <p id="historyHelp">Finaliza 3 rondas para habilitar el ganador del juego.</p>
+          </div>
+          <div class="history-actions">
+            <select id="targetRounds" class="goal-select" aria-label="Meta de rondas para finalizar juego">
+              <option value="1">Meta: 1 ronda (Libre)</option>
+              <option value="2">Meta: 2 rondas</option>
+              <option value="3" selected>Meta: 3 rondas</option>
+              <option value="5">Meta: 5 rondas</option>
+            </select>
+            <button id="finishGame" class="final-game" disabled>🏆 Finalizar juego</button>
+          </div>
+        </div>
+        <div id="roundList"></div>
+      </section>
+
       <section id="questionZone" class="card activity-zone" hidden></section>
       <section id="optionsZone" class="card activity-zone" hidden></section>
     </section>
-    <section id="game" class="view"><div class="card form-card"><div class="grid-two"><div><label for="gameTitle">Título del juego</label><input id="gameTitle" placeholder="Ej. Trivia relámpago"></div><div><label for="gameDescription">Descripción / instrucciones</label><textarea id="gameDescription" placeholder="Explica brevemente cómo se juega..."></textarea></div></div><div class="list-section"><div class="list-head"><div><h2 class="section-title">Preguntas y respuestas</h2><span class="save-note">Se guarda automáticamente</span></div><button id="addQuestion" class="small-button">+ Agregar pregunta</button></div><div id="questions"></div></div><div class="list-section"><div class="list-head"><div><h2 class="section-title">Ideas u opciones</h2><span class="save-note">Para juegos sin preguntas</span></div><button id="addIdea" class="small-button">+ Agregar idea</button></div><div id="ideas"></div></div></div></section>
-    <section id="randomizer" class="view"><div class="random-layout"><div id="drawArea" class="card draw-area"><span class="draw-label">Palabra seleccionada</span><div id="chosen" class="chosen">¿Listos?</div><div class="draw-buttons"><button id="draw" class="draw">Elegir al azar</button><button id="randomDraw" class="draw random">Randomizar</button></div><div class="draw-progress" aria-hidden="true"><span></span></div><p id="remaining" class="cycle">Agrega palabras para comenzar.</p></div><div class="card"><label for="words">Palabras para sortear</label><textarea id="words" placeholder="Escribe una palabra o frase por línea&#10;Elefante&#10;Película de acción&#10;Ecuador"></textarea><p class="cycle">“Elegir al azar” completa un ciclo sin repetir. “Randomizar” puede repetir cualquier palabra.</p></div></div></section>
+
+    <section id="game" class="view">
+      <div class="card form-card">
+        <div class="grid-two">
+          <div>
+            <label for="gameTitle">Título del juego</label>
+            <input id="gameTitle" placeholder="Ej. Trivia relámpago">
+          </div>
+          <div>
+            <label for="gameDescription">Descripción / instrucciones</label>
+            <textarea id="gameDescription" placeholder="Explica brevemente cómo se juega..."></textarea>
+          </div>
+        </div>
+        <div class="list-section">
+          <div class="list-head">
+            <div><h2 class="section-title">Preguntas y respuestas</h2><span class="save-note">Se guarda automáticamente</span></div>
+            <button id="addQuestion" class="small-button">+ Agregar pregunta</button>
+          </div>
+          <div id="questions"></div>
+        </div>
+        <div class="list-section">
+          <div class="list-head">
+            <div><h2 class="section-title">Ideas u opciones</h2><span class="save-note">Para juegos sin preguntas</span></div>
+            <button id="addIdea" class="small-button">+ Agregar idea</button>
+          </div>
+          <div id="ideas"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="randomizer" class="view">
+      <div class="random-layout">
+        <div id="drawArea" class="card draw-area">
+          <span class="draw-label">Palabra seleccionada</span>
+          <div id="chosen" class="chosen">¿Listos?</div>
+          <div class="draw-buttons">
+            <button id="draw" class="draw">Elegir al azar</button>
+            <button id="randomDraw" class="draw random">Randomizar</button>
+          </div>
+          <div class="draw-progress" aria-hidden="true"><span></span></div>
+          <p id="remaining" class="cycle">Agrega palabras para comenzar.</p>
+        </div>
+        <div class="card">
+          <label for="words">Palabras para sortear</label>
+          <textarea id="words" placeholder="Escribe una palabra o frase por línea&#10;Elefante&#10;Película de acción&#10;Ecuador"></textarea>
+          <p class="cycle">“Elegir al azar” completa un ciclo sin repetir. “Randomizar” puede repetir cualquier palabra.</p>
+        </div>
+      </div>
+    </section>
   </main>
-  <dialog id="roundDialog"><p class="eyebrow">Ronda registrada</p><h2 id="roundTitle">¡Ronda terminada!</h2><div id="roundWinner" class="winner"></div><p id="roundInfo"></p><button id="continueRound" class="close">Continuar jugando</button><button id="tieBreakRound" class="close btn-tiebreak" hidden>⚡ Desempate</button></dialog>
-  <dialog id="gameDialog"><p class="eyebrow">Resultado del juego</p><h2>¡Tenemos ganador!</h2><div id="gameWinner" class="winner"></div><p id="gameInfo"></p><button id="newGame" class="close new-game">Nuevo juego</button><button id="tieBreakGame" class="close btn-tiebreak" hidden>⚡ Desempate</button></dialog>
-  <dialog id="tieBreakDialog" class="card tiebreak-dialog"><p class="eyebrow" style="color:var(--gold)">Duelo Decisivo</p><h2>⚡ Desempate</h2><p id="tieBreakSubtitle">Suma los puntos de la prueba de desempate para decidir al ganador.</p><div id="tieBreakTeams" class="tiebreak-teams"></div><div class="tiebreak-actions"><button id="confirmTieBreak" class="finish" style="margin:0 auto;background:var(--mint);color:#14203a">🏆 Confirmar desempate</button><button id="cancelTieBreak" class="close" style="font-size:.85rem;padding:7px 14px">Volver sin cambios</button></div><div id="tieAlert" class="tie-alert" hidden><p>⚠️ ¡Siguen empatados! Elige una opción:</p><div class="tie-alert-btns"><button id="acceptTieBtn" class="close">🤝 Dejar en empate</button><button id="retryTieBreakBtn" class="close" style="background:var(--gold);color:#14203a;font-weight:900">🔄 Volver a decidir (reiniciar)</button></div></div></dialog>
+
+  <dialog id="roundDialog">
+    <p class="eyebrow">Ronda registrada</p>
+    <h2 id="roundTitle">¡Ronda terminada!</h2>
+    <div id="roundWinner" class="winner"></div>
+    <p id="roundInfo"></p>
+    <div class="dialog-btns">
+      <button id="continueRound" class="close">Continuar jugando</button>
+      <button id="tieBreakRound" class="close btn-tiebreak" hidden>⚡ Desempate</button>
+    </div>
+  </dialog>
+
+  <dialog id="gameDialog">
+    <p class="eyebrow">Resultado del juego</p>
+    <h2 id="gameDialogTitle">¡Tenemos ganador!</h2>
+    <div id="gameWinner" class="winner"></div>
+    <p id="gameInfo"></p>
+    <div class="dialog-btns">
+      <button id="newGame" class="close new-game">Nuevo juego</button>
+      <button id="tieBreakGame" class="close btn-tiebreak" hidden>⚡ Desempate</button>
+    </div>
+  </dialog>
+
+  <dialog id="tieBreakDialog" class="card tiebreak-dialog">
+    <p class="eyebrow" style="color:var(--gold)">Duelo Decisivo</p>
+    <h2>⚡ Desempate</h2>
+    <p id="tieBreakSubtitle">Suma puntos o elige directamente al ganador del reto.</p>
+    <div id="tieBreakTeams" class="tiebreak-teams"></div>
+    <div id="tieAlert" class="tie-alert" hidden>
+      <p id="tieAlertText">⚠️ Siguen empatados en la punta.</p>
+      <div class="tie-alert-btns">
+        <button id="narrowTieBtn" class="close btn-tiebreak" hidden>⚡ Solo entre líderes</button>
+        <button id="retryTieBreakBtn" class="close">🔄 Reiniciar puntos</button>
+      </div>
+    </div>
+    <label id="tieBreakBonusWrap" class="tiebreak-bonus-opt">
+      <input type="checkbox" id="tieBreakBonusCheck" checked>
+      <span id="tieBreakBonusLabel">Sumar bono de desempate al ganador (+10 pts)</span>
+    </label>
+    <p id="tieBreakHint" class="tiebreak-hint">Suma puntos de la prueba o pulsa «🏆 Ganó el reto» en la tarjeta ganadora.</p>
+    <div class="tiebreak-actions">
+      <div class="dialog-btns">
+        <button id="confirmTieBreak" class="close new-game" disabled>🏆 Confirmar ganador</button>
+        <button id="cancelTieBreak" class="close">🤝 Dejar en empate</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="savePresetDialog" class="card preset-dialog">
+    <p class="eyebrow" style="color:var(--gold)">Personalizado</p>
+    <h2>Guardar Preset</h2>
+    <p>Guarda equipos, puntos, meta de rondas, título, ideas y palabras actuales para usarlos cuando quieras.</p>
+    <div style="margin:16px 0 20px">
+      <label for="presetNameInput" style="text-align:left;margin-bottom:6px">Nombre del preset:</label>
+      <input id="presetNameInput" placeholder="Ej. Reto de Relevos" maxlength="32">
+    </div>
+    <div class="dialog-btns">
+      <button id="confirmSavePreset" class="close" style="background:var(--mint);color:#14203a;font-weight:900">💾 Guardar</button>
+      <button id="closePresetDialog" class="close">Cancelar</button>
+    </div>
+  </dialog>
+
+  <dialog id="presetTransferDialog" class="card preset-dialog">
+    <p class="eyebrow" style="color:var(--mint)">Respaldo y compartir</p>
+    <h2>Exportar / Importar</h2>
+    <p>Lleva tus presets guardados a otro celular o computadora en segundos.</p>
+    <div class="transfer-actions">
+      <button id="exportCustomPresetsBtn" class="transfer-btn primary" type="button">📤 Exportar mis presets (.json)</button>
+      <button id="exportCurrentAsPresetBtn" class="transfer-btn gold" type="button">⚡ Exportar juego actual como preset</button>
+      <button id="importPresetsBtn" class="transfer-btn secondary" type="button">📥 Importar presets (.json)</button>
+      <input id="importPresetsFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div style="margin-top:18px"><button id="closeTransferDialog" class="close">Cerrar</button></div>
+  </dialog>
+
+  <dialog id="emojiDialog" class="card emoji-dialog">
+    <p class="eyebrow" style="color:var(--mint)">Identidad del equipo</p>
+    <h2 id="emojiDialogTitle">Elige un ícono</h2>
+    <div id="emojiGrid" class="emoji-grid"></div>
+    <button id="closeEmojiDialog" class="close">Cerrar</button>
+  </dialog>
+
+  <dialog id="shortcutsDialog" class="card preset-dialog">
+    <p class="eyebrow" style="color:var(--gold)">Control rápido</p>
+    <h2>Atajos de teclado</h2>
+    <div class="shortcuts-list">
+      <div class="shortcut-row"><span>Sumar puntos al equipo 1–6</span><kbd>1</kbd> … <kbd>6</kbd></div>
+      <div class="shortcut-row"><span>Restar puntos al equipo 1–6</span><kbd>Shift + 1…6</kbd></div>
+      <div class="shortcut-row"><span>Deshacer último puntaje</span><kbd>Z</kbd> / <kbd>Ctrl+Z</kbd></div>
+      <div class="shortcut-row"><span>Sortear (en Randomizador)</span><kbd>Espacio</kbd></div>
+      <div class="shortcut-row"><span>Abrir / cerrar Cronómetro</span><kbd>T</kbd></div>
+      <div class="shortcut-row"><span>Activar / salir Modo TV</span><kbd>M</kbd></div>
+      <div class="shortcut-row"><span>Silenciar / activar Sonido</span><kbd>S</kbd></div>
+    </div>
+    <button id="closeShortcutsDialog" class="close">Entendido</button>
+  </dialog>
+
   <script>
-    const $=s=>document.querySelector(s),palette=['#ffcf5a','#83e4d0','#c4a4ff','#ff9e79','#8dd5ff','#ff8cb9'];
-    const blank={teamCount:4,pointAmount:1,teams:[],rounds:[],game:{title:'',description:'',questions:[],ideas:[]},timer:{minutes:1,seconds:0},usedIdeas:[],words:'',remaining:[],randomSource:''};
-    let state=Object.assign({},blank,JSON.parse(localStorage.getItem('marcador-juegos'))||{});state.game=Object.assign({},blank.game,state.game||{});state.timer=Object.assign({},blank.timer,state.timer||{});state.rounds=state.rounds||[];state.usedIdeas=state.usedIdeas||[];state.pointAmount=Math.max(1,Number(state.pointAmount)||1);let isDrawing=false,timerId=null,remainingSeconds=60,timerTotal=60,timerEndsAt=0,activeQuestion=0,revealedQuestions=new Set(),undoStack=[],tieBreakTeams=[],tieBreakContext='',lastRoundWinners=[],lastGameWinners=[];
-    const save=()=>localStorage.setItem('marcador-juegos',JSON.stringify(state)),escapeHtml=v=>{const d=document.createElement('div');d.textContent=v;return d.innerHTML},defaultTeam=i=>({index:i,name:`Equipo ${i+1}`,score:0});
-    function playBeep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();[0,.28,.56].forEach((d,j)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=j<2?880:1100;g.gain.setValueAtTime(.25,ctx.currentTime+d);g.gain.exponentialRampToValueAtTime(.01,ctx.currentTime+d+.22);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.25)})}catch(e){}}
-    function updateUndoBtn(){const b=$('#undoBtn');if(b)b.disabled=!undoStack.length}
-    function ensureTeams(){if(!state.teams)state.teams=[];while(state.teams.length<6)state.teams.push(defaultTeam(state.teams.length));state.teams.forEach((t,i)=>{t.index=i;if(!t.name)t.name=`Equipo ${i+1}`})}
-    function renderTeams(){ensureTeams();$('#teamCount').value=state.teamCount;$('#roundPoints').value=state.pointAmount;$('#teams').className='teams count-'+state.teamCount;const active=state.teams.slice(0,state.teamCount);$('#teams').innerHTML=active.map((t,i)=>`<article class="card team" data-team="${i}" style="--team:${palette[i]}"><input class="team-name" data-index="${i}" value="${escapeHtml(t.name)}" aria-label="Nombre del equipo ${i+1}"><div class="score-wrap"><strong class="score">${t.score}</strong></div><div><div class="point-controls"><button class="round minus" data-action="minus" data-index="${i}">−</button><button class="round plus" data-action="plus" data-index="${i}">+</button></div><p class="control-caption">± ${state.pointAmount} punto${state.pointAmount===1?'':'s'}</p></div></article>`).join('')}
-    function renderBanner(){$('#currentGameTitle').textContent=state.game.title||'Tu próximo juego';$('#currentGameDescription').textContent=state.game.description||'Configura el título y las instrucciones desde la pestaña “Juego”.'}
-    function leaders(teams){const max=Math.max(...teams.map(t=>t.score));return{max,winners:teams.filter(t=>t.score===max)}}
-    function renderHistory(){const ready=state.rounds.length>=3;$('#finishGame').disabled=!ready;$('#historyHelp').textContent=ready?`${state.rounds.length} rondas listas · elige al campeón por puntaje acumulado.`:`${state.rounds.length}/3 rondas · finaliza 3 rondas para habilitar el ganador del juego.`;$('#roundList').innerHTML=state.rounds.length?state.rounds.map(r=>`<div class="round-item"><b>Ronda ${r.number} · <span style="color:${r.winnerColor||'var(--gold)'}">${escapeHtml(r.winnerText)}</span></b><span style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">${r.scores.map(x=>`<span style="color:${x.color||palette[x.index]||'var(--muted)'}">● ${escapeHtml(x.name)}: ${x.score}</span>`).join('')}</span></div>`).join(''):'<p class="empty-history">Aún no hay rondas finalizadas. ¡La primera está por comenzar!</p>'}
-    const timeLabel=seconds=>`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
-    function presetSeconds(){return Math.min(120,Math.max(0,(+state.timer.minutes||0)*60+(+state.timer.seconds||0)))}
-    function renderQuestions(){const questions=state.game.questions,zone=$('#questionZone');if(activeQuestion>=questions.length)activeQuestion=-1;if(!questions.length){zone.hidden=true;zone.innerHTML='';return}if(!timerId){timerTotal=presetSeconds()||60;remainingSeconds=timerTotal}const progress=Math.max(0,Math.min(100,Math.round(remainingSeconds/timerTotal*100)));zone.hidden=false;zone.innerHTML=`<div class="activity-head"><div><p class="eyebrow">Dinámica de preguntas</p><h2 class="section-title">Preguntas disponibles</h2><p>Selecciona una tarjeta y activa su contador. La respuesta se revelará al finalizar.</p></div><button id="resetQuestions" class="questions-reset" title="Reiniciar dinámica" aria-label="Reiniciar dinámica">↻</button></div><div class="timer-box"><div class="timer-top"><span id="timerDisplay" class="timer-display">${timeLabel(remainingSeconds)}</span><div class="timer-settings"><label>Min<input id="timerMinutes" class="timer-input" type="number" min="0" max="2" inputmode="numeric" value="${state.timer.minutes}"></label><label>Seg<input id="timerSeconds" class="timer-input" type="number" min="0" max="59" inputmode="numeric" value="${state.timer.seconds}"></label><button id="startTimer" class="timer-start">${timerId?'Detener':'Iniciar'}</button></div></div><div class="timer-progress" aria-label="Progreso del tiempo"><span id="timerProgress" style="width:${progress}%"></span></div></div><div class="question-grid">${questions.map((q,i)=>`<button class="question-card ${i===activeQuestion?'active':''}" data-question="${i}"><strong>${escapeHtml(q.question||`Pregunta ${i+1}`)}</strong>${revealedQuestions.has(i)?`<span class="answer">Respuesta: ${escapeHtml(q.answer||'Sin respuesta registrada')}</span>`:'<span>Respuesta oculta · toca para seleccionar</span>'}</button>`).join('')}</div>`}
-    function renderOptions(){const ideas=state.game.ideas,zone=$('#optionsZone');if(!ideas.length){zone.hidden=true;zone.innerHTML='';return}zone.hidden=false;zone.innerHTML=`<p class="eyebrow">Dinámica del juego</p><h2 class="options-title">Opciones disponibles</h2><div class="option-grid">${ideas.map((idea,i)=>`<button class="option-card ${state.usedIdeas[i]?'used':''}" data-idea="${i}" aria-pressed="${!!state.usedIdeas[i]}"><p>${escapeHtml(idea||'Sin texto')}</p><span class="idea-check">✓</span></button>`).join('')}</div>`}
-    function renderActivity(){renderQuestions();renderOptions()}
-    function updateTimer(progress=remainingSeconds/timerTotal){const display=$('#timerDisplay'),bar=$('#timerProgress');if(display)display.textContent=timeLabel(remainingSeconds);if(bar)bar.style.width=`${Math.max(0,Math.round(progress*10000)/100)}%`}
-    function setActiveQuestion(index){activeQuestion=activeQuestion===index?-1:index;document.querySelectorAll('.question-card').forEach((card,i)=>card.classList.toggle('active',i===activeQuestion))}
-    function revealAndReset(expired){if(timerId)cancelAnimationFrame(timerId);timerId=null;$('.timer-box')?.classList.remove('running');if(expired)playBeep();if(activeQuestion>=0)revealedQuestions.add(activeQuestion);renderQuestions()}
-    function timerTick(now){const left=Math.max(0,timerEndsAt-now);remainingSeconds=Math.ceil(left/1000);updateTimer(left/(timerTotal*1000));if(left<=0){revealAndReset(true)}else timerId=requestAnimationFrame(timerTick)}
-    function startTimer(){if(timerId)return;remainingSeconds=presetSeconds();if(!remainingSeconds){remainingSeconds=60;state.timer={minutes:1,seconds:0};save()}timerTotal=remainingSeconds;timerEndsAt=performance.now()+timerTotal*1000;const start=$('#startTimer');if(start)start.textContent='Detener';$('.timer-box')?.classList.add('running');updateTimer(1);timerId=requestAnimationFrame(timerTick)}
-    function resetQuestions(){if(timerId)cancelAnimationFrame(timerId);timerId=null;$('.timer-box')?.classList.remove('running');revealedQuestions.clear();activeQuestion=-1;renderQuestions()}
-    function flashTeam(i,amount){const team=$(`.team[data-team="${i}"]`),wrap=team?.querySelector('.score-wrap');if(!team||!wrap)return;team.classList.add('score-hit');const pop=document.createElement('span');pop.className='score-pop';pop.textContent=`${amount>0?'+':''}${amount}`;wrap.append(pop);setTimeout(()=>team.classList.remove('score-hit'),700);setTimeout(()=>pop.remove(),760)}
-    $('#teams').addEventListener('input',e=>{if(e.target.matches('.team-name')){state.teams[e.target.dataset.index].name=e.target.value;save();renderBanner()}});$('#teams').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=+b.dataset.index,change=b.dataset.action==='plus'?state.pointAmount:-state.pointAmount;undoStack.push({index:i,prev:state.teams[i].score});state.teams[i].score=Math.max(0,state.teams[i].score+change);save();renderTeams();flashTeam(i,change);updateUndoBtn()});$('#teamCount').onchange=e=>{state.teamCount=+e.target.value;ensureTeams();save();renderTeams()};$('#roundPoints').onchange=e=>{state.pointAmount=Math.min(99,Math.max(1,Number(e.target.value)||1));save();renderTeams()};document.querySelector('.control-groups').addEventListener('click',e=>{const b=e.target.closest('[data-points]');if(!b)return;state.pointAmount=Math.min(99,Math.max(1,state.pointAmount+ +b.dataset.points));save();renderTeams()});
-    document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));tab.classList.add('active');$(`#${tab.dataset.view}`).classList.add('active')});
-    function renderGame(){$('#gameTitle').value=state.game.title;$('#gameDescription').value=state.game.description;$('#questions').innerHTML=state.game.questions.map((x,i)=>`<div class="item"><input data-field="question" data-index="${i}" placeholder="Pregunta" value="${escapeHtml(x.question)}"><input data-field="answer" data-index="${i}" placeholder="Respuesta" value="${escapeHtml(x.answer)}"><button class="delete" data-delete="question" data-index="${i}">×</button></div>`).join('');$('#ideas').innerHTML=state.game.ideas.map((x,i)=>`<div class="item idea"><input data-field="idea" data-index="${i}" placeholder="Escribe una idea u opción" value="${escapeHtml(x)}"><button class="delete" data-delete="idea" data-index="${i}">×</button></div>`).join('')}
-    $('#gameTitle').oninput=e=>{state.game.title=e.target.value;save();renderBanner()};$('#gameDescription').oninput=e=>{state.game.description=e.target.value;save();renderBanner()};$('#addQuestion').onclick=()=>{state.game.questions.push({question:'',answer:''});save();renderGame();renderQuestions()};$('#addIdea').onclick=()=>{state.game.ideas.push('');state.usedIdeas.push(false);save();renderGame();renderOptions()};$('#game').addEventListener('input',e=>{const i=e.target.dataset.index;if(i===undefined)return;if(e.target.dataset.field==='idea'){state.game.ideas[i]=e.target.value;save();renderOptions()}else{state.game.questions[i][e.target.dataset.field]=e.target.value;save();renderQuestions()}});$('#game').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;const key=b.dataset.delete==='question'?'questions':'ideas';state.game[key].splice(+b.dataset.index,1);if(key==='ideas')state.usedIdeas.splice(+b.dataset.index,1);else revealedQuestions.clear();save();renderGame();if(key==='ideas')renderOptions();else renderQuestions()});
-    $('#scoreboard').addEventListener('click',e=>{const question=e.target.closest('[data-question]');if(question){setActiveQuestion(+question.dataset.question);return}const idea=e.target.closest('[data-idea]');if(idea){const i=+idea.dataset.idea;state.usedIdeas[i]=!state.usedIdeas[i];save();idea.classList.toggle('used',state.usedIdeas[i]);idea.setAttribute('aria-pressed',state.usedIdeas[i]);return}if(e.target.closest('#resetQuestions')){resetQuestions();return}if(e.target.closest('#startTimer')){timerId?revealAndReset(false):startTimer()}});$('#scoreboard').addEventListener('change',e=>{if(!e.target.matches('#timerMinutes,#timerSeconds')||timerId)return;const key=e.target.id==='timerMinutes'?'minutes':'seconds';state.timer[key]=key==='minutes'?Math.min(2,Math.max(0,+e.target.value||0)):Math.min(59,Math.max(0,+e.target.value||0));if(state.timer.minutes===2)state.timer.seconds=0;e.target.value=state.timer[key];timerTotal=presetSeconds()||60;remainingSeconds=timerTotal;save();updateTimer();if(state.timer.minutes===2)$('#timerSeconds').value=0});
-    function wordList(){return[...new Set($('#words').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))]}function refreshWords(){const words=wordList(),source=words.join('\n');if(state.randomSource!==source){state.remaining=[];state.randomSource=source}state.words=$('#words').value;save();const count=state.remaining.length||words.length;$('#remaining').textContent=words.length?`${count} palabra${count===1?'':'s'} disponible${count===1?'':'s'} en este ciclo.`:'Agrega palabras para comenzar.'}$('#words').value=state.words;$('#words').oninput=refreshWords;
-    function runDraw(restricted){if(isDrawing)return;const words=wordList();if(!words.length){$('#chosen').textContent='Añade palabras';return}if(restricted&&!state.remaining.length)state.remaining=[...words];const source=restricted?state.remaining:words,picked=source[Math.floor(Math.random()*source.length)];if(restricted)state.remaining.splice(state.remaining.indexOf(picked),1);isDrawing=true;$('#draw').disabled=true;$('#randomDraw').disabled=true;$('.draw-buttons').querySelectorAll('button').forEach(button=>button.textContent='Sorteando...');$('#drawArea').classList.add('rolling');$('#chosen').classList.add('rolling');const spin=setInterval(()=>{$('#chosen').textContent=words[Math.floor(Math.random()*words.length)]},75);setTimeout(()=>{clearInterval(spin);$('#chosen').textContent=picked;$('#draw').disabled=false;$('#randomDraw').disabled=false;$('#draw').textContent='Elegir al azar';$('#randomDraw').textContent='Randomizar';$('#drawArea').classList.remove('rolling');$('#chosen').classList.remove('rolling');$('#chosen').classList.add('picked');setTimeout(()=>$('#chosen').classList.remove('picked'),500);isDrawing=false;save();refreshWords()},1500)}$('#draw').onclick=()=>runDraw(true);$('#randomDraw').onclick=()=>runDraw(false);
-    $('#finishRound').onclick=()=>{if(!confirm('¿Finalizar esta ronda y guardar los puntajes actuales?'))return;const active=state.teams.slice(0,state.teamCount),result=leaders(active),winnerColor=result.winners.length===1?palette[result.winners[0].index]:'var(--gold)',winnerText=result.winners.length===1?result.winners[0].name:`Empate: ${result.winners.map(t=>t.name).join(' y ')}`,round={number:state.rounds.length+1,winnerText,winnerColor,scores:active.map(t=>({index:t.index,name:t.name,score:t.score,color:palette[t.index]}))};state.rounds.push(round);save();renderHistory();$('#roundTitle').textContent=`¡Ronda ${round.number} terminada!`;$('#roundWinner').textContent=winnerText;$('#roundWinner').style.color=winnerColor;$('#roundInfo').textContent=`${result.max} punto${result.max===1?'':'s'} · El resultado quedó guardado en el historial.`;lastRoundWinners=result.winners.map(w=>({index:w.index,name:w.name,color:palette[w.index]}));$('#tieBreakRound').hidden=result.winners.length<=1;$('#roundDialog').showModal()};$('#continueRound').onclick=()=>{state.teams.forEach(t=>t.score=0);undoStack=[];save();renderTeams();updateUndoBtn();$('#roundWinner').style.color='var(--gold)';$('#roundDialog').close()};
-    $('#finishGame').onclick=()=>{const maxIdx=Math.max(state.teamCount-1,...state.rounds.flatMap(r=>r.scores.map(s=>s.index!==undefined?s.index:-1))),competing=state.teams.slice(0,maxIdx+1),totals=competing.map(team=>({index:team.index,name:team.name,color:palette[team.index],score:state.rounds.reduce((sum,r)=>{const match=r.scores.find(s=>s.index===team.index||(s.index===undefined&&s.name===team.name));return sum+(match?.score||0)},0)})),result=leaders(totals),winnerColor=result.winners.length===1?result.winners[0].color:'var(--gold)';$('#gameWinner').textContent=result.winners.length===1?result.winners[0].name:`Empate: ${result.winners.map(t=>t.name).join(' y ')}`;$('#gameWinner').style.color=winnerColor;$('#gameInfo').textContent=`${result.max} punto${result.max===1?'':'s'} acumulado${result.max===1?'':'s'} en ${state.rounds.length} rondas.`;lastGameWinners=result.winners.map(w=>({index:w.index,name:w.name,color:w.color}));$('#tieBreakGame').hidden=result.winners.length<=1;$('#gameDialog').showModal()};$('#newGame').onclick=()=>{state.rounds=[];state.teams.forEach(t=>t.score=0);undoStack=[];save();renderTeams();renderHistory();updateUndoBtn();$('#gameWinner').style.color='var(--gold)';$('#gameDialog').close()};
-    function renderTieBreakTeams(){$('#tieBreakTeams').innerHTML=tieBreakTeams.map((t,i)=>`<div class="tiebreak-card" style="--team:${t.color}"><div class="tiebreak-name">${escapeHtml(t.name)}</div><strong class="tiebreak-score">${t.score}</strong><div class="point-controls"><button class="round minus" data-tb-action="minus" data-tb-index="${i}">−</button><button class="round plus" data-tb-action="plus" data-tb-index="${i}">+</button></div></div>`).join('')}
-    function openTieBreak(winners,context){tieBreakContext=context;tieBreakTeams=winners.map(w=>({index:w.index,name:w.name,color:w.color||palette[w.index],score:0}));$('#tieAlert').hidden=true;$('#tieBreakSubtitle').textContent=context==='round'?'Duelo por la victoria de esta ronda. Suma los puntos de la prueba para desempatar.':'¡Duelo por el campeonato definitivo! Suma los puntos de la prueba para desempatar.';renderTieBreakTeams();$('#tieBreakDialog').showModal()}
-    $('#tieBreakTeams').addEventListener('click',e=>{const b=e.target.closest('[data-tb-action]');if(!b)return;const i=+b.dataset.tbIndex,change=b.dataset.tbAction==='plus'?1:-1;tieBreakTeams[i].score=Math.max(0,tieBreakTeams[i].score+change);$('#tieAlert').hidden=true;renderTieBreakTeams()});
-    $('#confirmTieBreak').onclick=()=>{const max=Math.max(...tieBreakTeams.map(t=>t.score)),min=Math.min(...tieBreakTeams.map(t=>t.score)),top=tieBreakTeams.filter(t=>t.score===max);if(top.length===1&&max>min){const winner=top[0];if(tieBreakContext==='round'){const curr=state.rounds[state.rounds.length-1];if(curr){curr.winnerText=`${winner.name} (Desempate)`;curr.winnerColor=winner.color;save();renderHistory();$('#roundWinner').textContent=curr.winnerText;$('#roundWinner').style.color=curr.winnerColor;$('#roundInfo').textContent=`¡Desempate ganado por ${winner.name} con ${winner.score} punto${winner.score===1?'':'s'} en la prueba!`} $('#tieBreakRound').hidden=true;$('#tieBreakDialog').close();$('#roundDialog').showModal()}else{$('#gameWinner').textContent=`${winner.name} (Desempate)`;$('#gameWinner').style.color=winner.color;$('#gameInfo').textContent=`¡Campeón final por desempate con ${winner.score} punto${winner.score===1?'':'s'} en la prueba!`;$('#tieBreakGame').hidden=true;$('#tieBreakDialog').close();$('#gameDialog').showModal()}}else{$('#tieAlert').hidden=false}};
-    $('#acceptTieBtn').onclick=()=>{if(timerId)cancelAnimationFrame(timerId);$('#tieBreakDialog').close();if(tieBreakContext==='round')$('#roundDialog').showModal();else $('#gameDialog').showModal()};
-    $('#retryTieBreakBtn').onclick=()=>{tieBreakTeams.forEach(t=>t.score=0);$('#tieAlert').hidden=true;renderTieBreakTeams()};
-    $('#cancelTieBreak').onclick=()=>{if(timerId)cancelAnimationFrame(timerId);$('#tieBreakDialog').close();if(tieBreakContext==='round')$('#roundDialog').showModal();else $('#gameDialog').showModal()};
-    $('#tieBreakRound').onclick=()=>{if(!lastRoundWinners.length)return;$('#roundDialog').close();openTieBreak(lastRoundWinners,'round')};
-    $('#tieBreakGame').onclick=()=>{if(!lastGameWinners.length)return;$('#gameDialog').close();openTieBreak(lastGameWinners,'game')};
-    $('#undoBtn').onclick=()=>{if(!undoStack.length)return;const a=undoStack.pop();if(state.teams[a.index]){const diff=state.teams[a.index].score-a.prev;state.teams[a.index].score=a.prev;save();renderTeams();flashTeam(a.index,-diff)}updateUndoBtn()};
-    $('#resetAll').onclick=()=>{if(!confirm('⚠️ ¿Reiniciar TODO? Se borrarán puntajes, rondas, preguntas, ideas y configuración.'))return;localStorage.removeItem('marcador-juegos');if(timerId){cancelAnimationFrame(timerId);timerId=null}state.teamCount=4;state.pointAmount=1;state.teams=[];state.rounds=[];state.game={title:'',description:'',questions:[],ideas:[]};state.timer={minutes:1,seconds:0};state.usedIdeas=[];state.words='';state.remaining=[];state.randomSource='';undoStack=[];revealedQuestions.clear();activeQuestion=-1;ensureTeams();save();renderTeams();renderBanner();renderGame();renderHistory();renderActivity();$('#words').value='';refreshWords();updateUndoBtn()};
-    ensureTeams();renderTeams();renderBanner();renderGame();renderHistory();renderActivity();refreshWords();
+    const $ = s => document.querySelector(s);
+    const palette = ['#ffcf5a', '#83e4d0', '#c4a4ff', '#ff9e79', '#8dd5ff', '#ff8cb9'];
+    const defaultEmojis = ['🦁', '🔥', '⚡', '🦅', '🌊', '⭐'];
+    const emojiChoices = ['🦁', '🔥', '⚡', '🦅', '🐺', '🦈', '🌟', '🚀', '🏆', '🎯', '💎', '🌊', '🌿', '👑', '🛡️', '🎺'];
+
+    const factoryPresets = {
+      camp: {
+        name: '🏕️ Desafío de Campamento', teamCount: 5, pointAmount: 10, targetRounds: 3,
+        game: {
+          title: 'Desafío de Campamento',
+          description: 'Pruebas de destreza, velocidad y trabajo en equipo por rondas. ¡El equipo con más puntos gana la gloria del campamento!',
+          questions: [], ideas: ['Prueba de velocidad', 'Prueba de equilibrio', 'Prueba de ingenio', 'Reto de memoria', 'Duelo sorpresa']
+        },
+        timer: { minutes: 1, seconds: 0 },
+        words: 'Carrera de relevos\nLanza la cuerda\nTorre de vasos\nBúsqueda del tesoro\nDesenreda el nudo\nPasa el globo con agua\nEl ciempiés humano\nArma la carpa a ciegas\nTrabalenguas en grupo\nCanto con mímica'
+      },
+      duel: {
+        name: '⚔️ Duelo Directo (1 vs 1)', teamCount: 2, pointAmount: 50, targetRounds: 1,
+        game: {
+          title: 'Duelo Directo',
+          description: 'Enfrentamiento directo cara a cara entre dos grandes bandos. ¡Cada prueba define al vencedor absoluto!',
+          questions: [], ideas: ['Ronda relámpago', 'Reto físico', 'Doble o nada', 'Muerte súbita']
+        },
+        timer: { minutes: 1, seconds: 30 },
+        words: 'Jalar la cuerda\nDuelo de miradas\nPiedra, papel o tijera gigante\nQuemados / Balón prisionero\nReto de resistencia\nGuerra de cantos\nCircuito de obstáculos\nTiro al blanco'
+      }
+    };
+
+    const blank = {
+      teamCount: 4, pointAmount: 10, targetRounds: 3, soundMuted: false, quickTimerOpen: false,
+      quickTimer: { minutes: 1, seconds: 0 }, teams: [], rounds: [],
+      game: { title: '', description: '', questions: [], ideas: [] },
+      timer: { minutes: 1, seconds: 0 }, usedIdeas: [], words: '', remaining: [], randomSource: ''
+    };
+
+    const safeParse = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch (e) { return fb; } };
+    const loaded = safeParse('marcador-juegos', {}) || {};
+    let state = Object.assign({}, blank, loaded);
+    state.game = Object.assign({}, blank.game, state.game || {});
+    state.timer = Object.assign({}, blank.timer, state.timer || {});
+    state.quickTimer = Object.assign({}, blank.quickTimer, state.quickTimer || {});
+    state.rounds = Array.isArray(state.rounds) ? state.rounds : [];
+    state.usedIdeas = Array.isArray(state.usedIdeas) ? state.usedIdeas : [];
+    state.game.questions = Array.isArray(state.game.questions) ? state.game.questions : [];
+    state.game.ideas = Array.isArray(state.game.ideas) ? state.game.ideas : [];
+    state.teamCount = Math.min(6, Math.max(2, Number(state.teamCount) || 4));
+    state.pointAmount = Math.min(1000, Math.max(5, Number(state.pointAmount) || 10));
+    if (state.pointAmount === 1) state.pointAmount = 10;
+    state.targetRounds = [1, 2, 3, 5].includes(Number(state.targetRounds)) ? Number(state.targetRounds) : 3;
+
+    let isDrawing = false, drawSpinId = null, drawEndId = null;
+    let activeQuestion = -1, revealedQuestions = new Set(), undoStack = [];
+    let tieBreakTeams = [], tieBreakContext = '', lastRoundWinners = [], lastGameWinners = [];
+    let resolvedGameTie = null, lastRenderedTeamCount = 0, emojiTargetIdx = -1;
+    let audioCtx = null, confettiAnimId = null, toastTimer = null;
+
+    const save = () => { try { localStorage.setItem('marcador-juegos', JSON.stringify(state)); } catch (e) {} };
+    const escapeHtml = v => { const d = document.createElement('div'); d.textContent = v ?? ''; return d.innerHTML; };
+    const defaultTeam = i => ({ index: i, name: `Equipo ${i + 1}`, emoji: defaultEmojis[i], score: 0 });
+    const teamLabel = t => `${t.emoji ? t.emoji + ' ' : ''}${t.name}`;
+    const timeLabel = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
+    function showToast(msg) {
+      const el = $('#toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function playTone(ctx, freq, start, dur, vol = 0.14, type = 'sine') {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, ctx.currentTime + start);
+      g.gain.setValueAtTime(vol, ctx.currentTime + start);
+      g.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + start + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + start);
+      o.stop(ctx.currentTime + start + dur + 0.02);
+    }
+
+    function sfx(kind) {
+      if (state.soundMuted) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        if (kind === 'plus') { playTone(audioCtx, 587, 0, .09, .12, 'triangle'); playTone(audioCtx, 880, .07, .13, .14, 'triangle'); }
+        else if (kind === 'minus') { playTone(audioCtx, 392, 0, .08, .1, 'triangle'); playTone(audioCtx, 294, .06, .12, .1, 'triangle'); }
+        else if (kind === 'tick') { playTone(audioCtx, 740, 0, .03, .035, 'sine'); }
+        else if (kind === 'pick') { playTone(audioCtx, 659, 0, .11, .13, 'triangle'); playTone(audioCtx, 987, .08, .22, .15, 'triangle'); }
+        else if (kind === 'alarm') { [0, .28, .56].forEach((d, j) => playTone(audioCtx, j < 2 ? 880 : 1100, d, .22, .22, 'sine')); }
+        else if (kind === 'win') { [523.25, 659.25, 783.99, 1046.5].forEach((f, j) => playTone(audioCtx, f, j * .09, j === 3 ? .38 : .14, .14, 'triangle')); }
+      } catch (e) {}
+    }
+
+    function launchConfetti(big = false) {
+      const canvas = $('#confettiCanvas'), ctx = canvas?.getContext('2d');
+      if (!canvas || !ctx) return;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5), w = window.innerWidth, h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.hidden = false;
+      const particles = Array.from({ length: big ? 76 : 48 }, () => ({
+        x: w * (.15 + Math.random() * .7), y: -15 - Math.random() * 140,
+        vx: (Math.random() - .5) * 6.5, vy: 3.2 + Math.random() * 4.5,
+        size: 6 + Math.random() * 6, rot: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .2,
+        color: palette[Math.floor(Math.random() * palette.length)]
+      }));
+      const stopAt = performance.now() + 2400;
+      const frame = now => {
+        ctx.clearRect(0, 0, w, h);
+        let alive = 0;
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy; p.vy += .08; p.vx *= .99; p.rot += p.vr;
+          if (p.y < h + 30) alive++;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = now > stopAt - 450 ? Math.max(0, (stopAt - now) / 450) : .92;
+          ctx.fillRect(-p.size / 2, -p.size * .35, p.size, p.size * .7);
+          ctx.restore();
+        }
+        if (alive > 0 && now < stopAt) confettiAnimId = requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, w, h); canvas.hidden = true; confettiAnimId = null; }
+      };
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    /* Unified Countdown Engine */
+    function createCountdown({ getTotalMs, displaySel, barSel, boxSel, btnSel, stopLabel, pauseMode = false, onFinish }) {
+      const t = { id: null, totalMs: 60000, leftMs: 60000, endsAt: 0, paused: false };
+      const updateUI = () => {
+        const d = $(displaySel), b = $(barSel);
+        if (d) d.textContent = timeLabel(Math.ceil(t.leftMs / 1000));
+        if (b) b.style.width = `${t.totalMs ? Math.max(0, Math.round((t.leftMs / t.totalMs) * 10000) / 100) : 100}%`;
+      };
+      const tick = now => {
+        t.leftMs = Math.max(0, t.endsAt - now);
+        updateUI();
+        if (t.leftMs <= 0) { stop(true); onFinish(true); }
+        else t.id = requestAnimationFrame(tick);
+      };
+      function stop(expired = false) {
+        if (t.id) { cancelAnimationFrame(t.id); t.id = null; }
+        $(boxSel)?.classList.remove('running');
+        if (!expired) t.paused = false;
+        const btn = $(btnSel);
+        if (btn) btn.textContent = 'Iniciar';
+      }
+      function sync() {
+        if (t.id || t.paused) { updateUI(); return; }
+        t.totalMs = Math.max(1000, getTotalMs());
+        t.leftMs = t.totalMs;
+        updateUI();
+      }
+      function toggle() {
+        if (t.id) {
+          if (pauseMode) {
+            cancelAnimationFrame(t.id); t.id = null; t.paused = true;
+            $(boxSel)?.classList.remove('running');
+            const btn = $(btnSel); if (btn) btn.textContent = 'Reanudar';
+          } else {
+            stop(false); onFinish(false);
+          }
+          return;
+        }
+        if (!t.paused) {
+          t.totalMs = Math.max(1000, getTotalMs());
+          t.leftMs = t.totalMs;
+        }
+        t.paused = false;
+        t.endsAt = performance.now() + t.leftMs;
+        $(boxSel)?.classList.add('running');
+        const btn = $(btnSel); if (btn) btn.textContent = stopLabel;
+        updateUI();
+        t.id = requestAnimationFrame(tick);
+      }
+      return { state: t, stop, sync, toggle, updateUI };
+    }
+
+    const qCountdown = createCountdown({
+      getTotalMs: () => {
+        const s = Math.min(120, Math.max(0, (+state.timer.minutes || 0) * 60 + (+state.timer.seconds || 0)));
+        if (!s) { state.timer = { minutes: 1, seconds: 0 }; save(); return 60000; }
+        return s * 1000;
+      },
+      displaySel: '#timerDisplay', barSel: '#timerProgress', boxSel: '#questionZone .timer-box',
+      btnSel: '#startTimer', stopLabel: 'Detener', pauseMode: false,
+      onFinish: expired => {
+        if (expired) sfx('alarm');
+        if (activeQuestion >= 0) revealedQuestions.add(activeQuestion);
+        qCountdown.sync();
+        renderQuestions();
+      }
+    });
+
+    const quickCountdown = createCountdown({
+      getTotalMs: () => {
+        const s = Math.min(900, Math.max(0, (+state.quickTimer.minutes || 0) * 60 + (+state.quickTimer.seconds || 0)));
+        if (!s) { state.quickTimer = { minutes: 1, seconds: 0 }; save(); return 60000; }
+        return s * 1000;
+      },
+      displaySel: '#qTimerDisplay', barSel: '#qTimerProgress', boxSel: '#quickTimerBox',
+      btnSel: '#qStartTimer', stopLabel: 'Pausar', pauseMode: true,
+      onFinish: expired => {
+        if (expired) { sfx('alarm'); showToast('⏰ ¡Tiempo terminado!'); }
+        quickCountdown.state.paused = false;
+        quickCountdown.sync();
+      }
+    });
+
+    function syncQuickTimerUI() {
+      $('#qTimerMinutes').value = state.quickTimer.minutes;
+      $('#qTimerSeconds').value = state.quickTimer.seconds;
+      quickCountdown.sync();
+    }
+
+    function stopDraw() {
+      if (drawSpinId) { clearInterval(drawSpinId); drawSpinId = null; }
+      if (drawEndId) { clearTimeout(drawEndId); drawEndId = null; }
+      isDrawing = false;
+      $('#draw').disabled = false; $('#randomDraw').disabled = false;
+      $('#draw').textContent = 'Elegir al azar'; $('#randomDraw').textContent = 'Randomizar';
+      $('#drawArea').classList.remove('rolling'); $('#chosen').classList.remove('rolling', 'picked');
+    }
+
+    const getCustomPresets = () => safeParse('marcador-custom-presets', []);
+    const saveCustomPresets = l => { try { localStorage.setItem('marcador-custom-presets', JSON.stringify(l)); } catch (e) {} };
+    const renderPresetOptions = () => {
+      const sel = $('#gamePreset'), prev = sel?.value || '', g = $('#customPresetsGroup'), list = getCustomPresets();
+      if (g) g.innerHTML = list.map(p => `<option value="custom_${escapeHtml(p.id)}">⭐ ${escapeHtml(p.name)}</option>`).join('');
+      if (sel && prev && (prev in factoryPresets || list.some(p => `custom_${p.id}` === prev))) sel.value = prev;
+    };
+
+    function applyPreset(p) {
+      if (!p) return;
+      qCountdown.stop(); quickCountdown.stop(); stopDraw();
+      state.teamCount = Math.min(6, Math.max(2, Number(p.teamCount) || 4));
+      state.pointAmount = Math.min(1000, Math.max(5, Number(p.pointAmount) || 10));
+      state.targetRounds = [1, 2, 3, 5].includes(Number(p.targetRounds)) ? Number(p.targetRounds) : 3;
+      const g = p.game || {};
+      state.game = {
+        title: String(g.title || ''), description: String(g.description || ''),
+        questions: Array.isArray(g.questions) ? g.questions.map(q => ({ question: String(q.question || ''), answer: String(q.answer || '') })) : [],
+        ideas: Array.isArray(g.ideas) ? g.ideas.map(x => String(x || '')) : []
+      };
+      state.usedIdeas = new Array(state.game.ideas.length).fill(false);
+      state.words = String(p.words || '');
+      const t = p.timer || {};
+      state.timer = { minutes: Math.min(2, Math.max(0, Number(t.minutes ?? 1) || 0)), seconds: Math.min(59, Math.max(0, Number(t.seconds ?? 0) || 0)) };
+      state.remaining = []; state.randomSource = '';
+      revealedQuestions.clear(); activeQuestion = -1; resolvedGameTie = null;
+      ensureTeams(); save();
+      renderTeams(true); renderBanner(); renderGame(); renderHistory(); renderActivity();
+      syncQuickTimerUI();
+      $('#words').value = state.words; $('#chosen').textContent = '¿Listos?';
+      refreshWords();
+    }
+
+    function updateHeaderTools() {
+      const s = $('#toggleSoundBtn');
+      if (s) { s.textContent = state.soundMuted ? '🔇 Silencio' : '🔊 Sonido'; s.classList.toggle('active', !state.soundMuted); }
+      $('#toggleTimerBtn')?.classList.toggle('active', !!state.quickTimerOpen);
+      const qz = $('#quickTimerZone'); if (qz) qz.hidden = !state.quickTimerOpen;
+      $('#toggleTvBtn')?.classList.toggle('gold-active', document.body.classList.contains('projector-mode'));
+    }
+
+    const updateUndoBtn = () => { const b = $('#undoBtn'); if (b) b.disabled = !undoStack.length; };
+
+    function ensureTeams() {
+      if (!Array.isArray(state.teams)) state.teams = [];
+      while (state.teams.length < 6) state.teams.push(defaultTeam(state.teams.length));
+      state.teams.forEach((t, i) => {
+        t.index = i;
+        if (!t.name) t.name = `Equipo ${i + 1}`;
+        if (t.emoji === undefined) t.emoji = defaultEmojis[i];
+        t.score = Math.max(0, Number(t.score) || 0);
+      });
+    }
+
+    const scoreSizeClass = s => s >= 10000 ? 'ultra-score' : (s >= 100 ? 'wide-score' : '');
+
+    function renderTeams(forceRebuild = false) {
+      ensureTeams();
+      $('#teamCount').value = state.teamCount;
+      $('#roundPoints').value = state.pointAmount;
+      const stepFloor = state.pointAmount % 10 === 0 ? 10 : 5;
+      $('#stepPointsDown').disabled = state.pointAmount <= stepFloor;
+
+      const container = $('#teams');
+      container.className = 'teams count-' + state.teamCount;
+      const active = state.teams.slice(0, state.teamCount);
+      const caption = `± ${state.pointAmount} punto${state.pointAmount === 1 ? '' : 's'}`;
+
+      if (!forceRebuild && lastRenderedTeamCount === state.teamCount && container.children.length === state.teamCount) {
+        active.forEach((t, i) => {
+          const card = container.children[i], nameInput = card.querySelector('.team-name');
+          if (nameInput && document.activeElement !== nameInput && nameInput.value !== t.name) nameInput.value = t.name;
+          const emojiBtn = card.querySelector('.team-emoji');
+          if (emojiBtn) { emojiBtn.textContent = t.emoji || '+'; emojiBtn.classList.toggle('empty', !t.emoji); }
+          const scoreEl = card.querySelector('.score');
+          if (scoreEl) { scoreEl.textContent = t.score; scoreEl.className = `score ${scoreSizeClass(t.score)}`; }
+          const minusBtn = card.querySelector('[data-action="minus"]');
+          if (minusBtn) minusBtn.disabled = t.score <= 0;
+          const capEl = card.querySelector('.control-caption');
+          if (capEl) capEl.textContent = caption;
+        });
+        return;
+      }
+
+      lastRenderedTeamCount = state.teamCount;
+      container.innerHTML = active.map((t, i) => `
+        <article class="card team" data-team="${i}" style="--team:${palette[i]};--team-idx:${i}">
+          <div class="team-head">
+            <button type="button" class="team-emoji ${t.emoji ? '' : 'empty'}" data-emoji-index="${i}" title="Cambiar ícono del equipo ${i + 1}" aria-label="Cambiar ícono del equipo ${i + 1}">${t.emoji ? escapeHtml(t.emoji) : '+'}</button>
+            <input class="team-name" data-index="${i}" value="${escapeHtml(t.name)}" aria-label="Nombre del equipo ${i + 1}">
+          </div>
+          <div class="score-wrap"><strong class="score ${scoreSizeClass(t.score)}">${t.score}</strong></div>
+          <div>
+            <div class="point-controls">
+              <button class="round minus" data-action="minus" data-index="${i}" ${t.score <= 0 ? 'disabled' : ''}>−</button>
+              <button class="round plus" data-action="plus" data-index="${i}">+</button>
+            </div>
+            <p class="control-caption">${caption}</p>
+          </div>
+        </article>`).join('');
+    }
+
+    function renderBanner() {
+      $('#currentGameTitle').textContent = state.game.title || 'Tu próximo juego';
+      $('#currentGameDescription').textContent = state.game.description || 'Configura el título y las instrucciones desde la pestaña “Juego”.';
+    }
+
+    const leaders = teams => {
+      const max = Math.max(...teams.map(t => t.score));
+      return { max, winners: teams.filter(t => t.score === max) };
+    };
+
+    function renderHistory() {
+      const goal = state.targetRounds || 3, ready = state.rounds.length >= goal;
+      $('#targetRounds').value = String(goal);
+      $('#finishGame').disabled = !ready;
+      $('#historyHelp').textContent = ready
+        ? `${state.rounds.length} ronda${state.rounds.length === 1 ? '' : 's'} lista${state.rounds.length === 1 ? '' : 's'} · elige al campeón por puntaje acumulado.`
+        : `${state.rounds.length}/${goal} rondas · finaliza ${goal} ronda${goal === 1 ? '' : 's'} para habilitar el ganador del juego.`;
+      $('#roundList').innerHTML = state.rounds.length
+        ? state.rounds.map(r => `
+            <div class="round-item">
+              <b>Ronda ${r.number} · <span style="color:${r.winnerColor || 'var(--gold)'}">${escapeHtml(r.winnerText)}</span></b>
+              <span style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
+                ${r.scores.map(x => `<span style="color:${x.color || palette[x.index] || 'var(--muted)'}">● ${escapeHtml(x.name)}: ${x.score}</span>`).join('')}
+              </span>
+            </div>`).join('')
+        : '<p class="empty-history">Aún no hay rondas finalizadas. ¡La primera está por comenzar!</p>';
+    }
+
+    function renderQuestions() {
+      const questions = state.game.questions, zone = $('#questionZone');
+      if (activeQuestion >= questions.length) activeQuestion = -1;
+      if (!questions.length) { qCountdown.stop(); zone.hidden = true; zone.innerHTML = ''; return; }
+      qCountdown.sync();
+      const rem = Math.ceil(qCountdown.state.leftMs / 1000);
+      const prog = Math.max(0, Math.min(100, Math.round((qCountdown.state.leftMs / qCountdown.state.totalMs) * 100)));
+      zone.hidden = false;
+      zone.innerHTML = `
+        <div class="activity-head">
+          <div>
+            <p class="eyebrow">Dinámica de preguntas</p>
+            <h2 class="section-title">Preguntas disponibles</h2>
+            <p>Selecciona una tarjeta y activa su contador. La respuesta se revelará al finalizar.</p>
+          </div>
+          <button id="resetQuestions" class="questions-reset" title="Reiniciar dinámica" aria-label="Reiniciar dinámica">↻</button>
+        </div>
+        <div class="timer-box ${qCountdown.state.id ? 'running' : ''}">
+          <div class="timer-top">
+            <span id="timerDisplay" class="timer-display">${timeLabel(rem)}</span>
+            <div class="timer-settings">
+              <label>Min<input id="timerMinutes" class="timer-input" type="number" min="0" max="2" inputmode="numeric" value="${state.timer.minutes}"></label>
+              <label>Seg<input id="timerSeconds" class="timer-input" type="number" min="0" max="59" inputmode="numeric" value="${state.timer.seconds}"></label>
+              <button id="startTimer" class="timer-start">${qCountdown.state.id ? 'Detener' : 'Iniciar'}</button>
+            </div>
+          </div>
+          <div class="timer-progress" aria-label="Progreso del tiempo"><span id="timerProgress" style="width:${prog}%"></span></div>
+        </div>
+        <div class="question-grid">
+          ${questions.map((q, i) => `
+            <button class="question-card ${i === activeQuestion ? 'active' : ''}" data-question="${i}">
+              <strong>${escapeHtml(q.question || `Pregunta ${i + 1}`)}</strong>
+              ${revealedQuestions.has(i) ? `<span class="answer">Respuesta: ${escapeHtml(q.answer || 'Sin respuesta registrada')}</span>` : '<span>Respuesta oculta · toca para seleccionar</span>'}
+            </button>`).join('')}
+        </div>`;
+    }
+
+    function renderOptions() {
+      const ideas = state.game.ideas, zone = $('#optionsZone');
+      if (!ideas.length) { zone.hidden = true; zone.innerHTML = ''; return; }
+      zone.hidden = false;
+      zone.innerHTML = `
+        <p class="eyebrow">Dinámica del juego</p>
+        <h2 class="options-title">Opciones disponibles</h2>
+        <div class="option-grid">
+          ${ideas.map((idea, i) => `
+            <button class="option-card ${state.usedIdeas[i] ? 'used' : ''}" data-idea="${i}" aria-pressed="${!!state.usedIdeas[i]}">
+              <p>${escapeHtml(idea || 'Sin texto')}</p><span class="idea-check">✓</span>
+            </button>`).join('')}
+        </div>`;
+    }
+
+    const renderActivity = () => { renderQuestions(); renderOptions(); };
+    const setActiveQuestion = i => {
+      activeQuestion = activeQuestion === i ? -1 : i;
+      document.querySelectorAll('.question-card').forEach((c, idx) => c.classList.toggle('active', idx === activeQuestion));
+    };
+
+    function flashTeam(i, amount) {
+      if (!amount) return;
+      const team = $(`.team[data-team="${i}"]`), wrap = team?.querySelector('.score-wrap');
+      if (!team || !wrap) return;
+      team.classList.remove('score-hit'); void team.offsetWidth; team.classList.add('score-hit');
+      const pop = document.createElement('span');
+      pop.className = 'score-pop'; pop.textContent = `${amount > 0 ? '+' : ''}${amount}`;
+      wrap.append(pop);
+      setTimeout(() => team.classList.remove('score-hit'), 620);
+      setTimeout(() => pop.remove(), 760);
+    }
+
+    function adjustTeamScore(i, delta) {
+      if (i < 0 || i >= state.teamCount || !state.teams[i]) return;
+      const prev = state.teams[i].score, next = Math.max(0, prev + delta), diff = next - prev;
+      if (diff === 0) return;
+      undoStack.push({ index: i, prev });
+      if (undoStack.length > 60) undoStack.shift();
+      state.teams[i].score = next;
+      resolvedGameTie = null;
+      save(); renderTeams(); flashTeam(i, diff); updateUndoBtn();
+      sfx(diff > 0 ? 'plus' : 'minus');
+    }
+
+    /* Header & Quick Timer Events */
+    $('#toggleTimerBtn').onclick = () => { state.quickTimerOpen = !state.quickTimerOpen; save(); updateHeaderTools(); if (state.quickTimerOpen) syncQuickTimerUI(); };
+    $('#toggleSoundBtn').onclick = () => { state.soundMuted = !state.soundMuted; save(); updateHeaderTools(); if (!state.soundMuted) sfx('plus'); };
+    function toggleProjectorMode(force) {
+      const next = force !== undefined ? force : !document.body.classList.contains('projector-mode');
+      document.body.classList.toggle('projector-mode', next);
+      if (next) {
+        document.querySelectorAll('.tab,.view').forEach(x => x.classList.remove('active'));
+        document.querySelector('.tab[data-view="scoreboard"]').classList.add('active');
+        $('#scoreboard').classList.add('active');
+      }
+      updateHeaderTools();
+    }
+    $('#toggleTvBtn').onclick = () => toggleProjectorMode();
+    $('#exitTvBtn').onclick = () => toggleProjectorMode(false);
+    $('#shortcutsBtn').onclick = () => $('#shortcutsDialog').showModal();
+    $('#closeShortcutsDialog').onclick = () => $('#shortcutsDialog').close();
+
+    $('#qStartTimer').onclick = () => quickCountdown.toggle();
+    $('#qResetTimer').onclick = () => { quickCountdown.stop(); syncQuickTimerUI(); };
+    $('#quickTimerZone').addEventListener('click', e => {
+      const chip = e.target.closest('[data-qt-sec]');
+      if (!chip) return;
+      quickCountdown.stop();
+      const s = +chip.dataset.qtSec;
+      state.quickTimer = { minutes: Math.floor(s / 60), seconds: s % 60 };
+      save(); syncQuickTimerUI();
+    });
+    $('#quickTimerZone').addEventListener('change', e => {
+      if (!e.target.matches('#qTimerMinutes,#qTimerSeconds') || quickCountdown.state.id) return;
+      const k = e.target.id === 'qTimerMinutes' ? 'minutes' : 'seconds';
+      state.quickTimer[k] = k === 'minutes' ? Math.min(15, Math.max(0, +e.target.value || 0)) : Math.min(59, Math.max(0, +e.target.value || 0));
+      if (state.quickTimer.minutes === 15) state.quickTimer.seconds = 0;
+      quickCountdown.state.paused = false;
+      save(); syncQuickTimerUI();
+    });
+
+    /* Teams, Controls & Emoji */
+    $('#teams').addEventListener('input', e => { if (e.target.matches('.team-name')) { state.teams[e.target.dataset.index].name = e.target.value; save(); } });
+    $('#teams').addEventListener('click', e => {
+      const em = e.target.closest('[data-emoji-index]');
+      if (em) {
+        emojiTargetIdx = +em.dataset.emojiIndex;
+        $('#emojiDialogTitle').textContent = `Ícono para ${state.teams[emojiTargetIdx]?.name || 'Equipo'}`;
+        $('#emojiGrid').innerHTML = emojiChoices.map(x => `<button type="button" class="emoji-opt" data-pick-emoji="${x}">${x}</button>`).join('')
+          + '<button type="button" class="emoji-opt clear" data-pick-emoji="">Quitar ícono</button>';
+        $('#emojiDialog').showModal();
+        return;
+      }
+      const b = e.target.closest('[data-action]');
+      if (b) adjustTeamScore(+b.dataset.index, b.dataset.action === 'plus' ? state.pointAmount : -state.pointAmount);
+    });
+    $('#emojiGrid').addEventListener('click', e => {
+      const opt = e.target.closest('[data-pick-emoji]');
+      if (!opt || emojiTargetIdx < 0) return;
+      state.teams[emojiTargetIdx].emoji = opt.dataset.pickEmoji;
+      save(); renderTeams(); $('#emojiDialog').close();
+    });
+    $('#closeEmojiDialog').onclick = () => $('#emojiDialog').close();
+
+    $('#teamCount').onchange = e => { state.teamCount = Math.min(6, Math.max(2, +e.target.value || 4)); ensureTeams(); save(); renderTeams(true); };
+    $('#roundPoints').onchange = e => { state.pointAmount = Math.min(1000, Math.max(5, Number(e.target.value) || 10)); save(); renderTeams(); };
+    document.querySelector('.control-groups').addEventListener('click', e => {
+      const b = e.target.closest('[data-points]');
+      if (!b) return;
+      const floor = state.pointAmount % 10 === 0 ? 10 : 5;
+      state.pointAmount = Math.min(1000, Math.max(floor, state.pointAmount + +b.dataset.points));
+      save(); renderTeams();
+    });
+    $('#targetRounds').onchange = e => { state.targetRounds = Number(e.target.value) || 3; save(); renderHistory(); };
+
+    /* Presets & Transfer */
+    $('#gamePreset').onchange = e => {
+      const val = e.target.value, isCustom = val.startsWith('custom_');
+      $('#deletePresetBtn').hidden = !isCustom;
+      if (!val) return;
+      if (!confirm('¿Cargar este preset? Se actualizarán equipos, puntos, título y palabras.')) {
+        e.target.value = ''; $('#deletePresetBtn').hidden = true; return;
+      }
+      if (val in factoryPresets) { applyPreset(factoryPresets[val]); showToast(`Preset "${factoryPresets[val].name}" cargado`); }
+      else if (isCustom) {
+        const custom = getCustomPresets().find(x => x.id === val.replace('custom_', ''));
+        if (custom) { applyPreset(custom); showToast(`Preset "${custom.name}" cargado`); }
+      }
+    };
+    $('#deletePresetBtn').onclick = () => {
+      const val = $('#gamePreset').value;
+      if (!val.startsWith('custom_')) return;
+      const id = val.replace('custom_', ''), custom = getCustomPresets(), target = custom.find(x => x.id === id);
+      if (!target || !confirm(`¿Eliminar el preset "${target.name}"?`)) return;
+      saveCustomPresets(custom.filter(x => x.id !== id));
+      renderPresetOptions(); $('#gamePreset').value = ''; $('#deletePresetBtn').hidden = true;
+      showToast('Preset eliminado');
+    };
+    $('#savePresetBtn').onclick = () => {
+      $('#presetNameInput').value = state.game.title ? state.game.title : `Juego ${state.teamCount} Equipos`;
+      $('#savePresetDialog').showModal(); $('#presetNameInput').focus();
+    };
+    $('#presetNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#confirmSavePreset').click(); } });
+    $('#closePresetDialog').onclick = () => $('#savePresetDialog').close();
+    $('#confirmSavePreset').onclick = () => {
+      const name = $('#presetNameInput').value.trim() || 'Mi Preset', custom = getCustomPresets();
+      const newPreset = {
+        id: Date.now().toString(), name, teamCount: state.teamCount, pointAmount: state.pointAmount,
+        targetRounds: state.targetRounds, game: JSON.parse(JSON.stringify(state.game)),
+        words: state.words, timer: JSON.parse(JSON.stringify(state.timer))
+      };
+      custom.push(newPreset); saveCustomPresets(custom); renderPresetOptions();
+      $('#gamePreset').value = `custom_${newPreset.id}`; $('#deletePresetBtn').hidden = false;
+      $('#savePresetDialog').close(); showToast(`Preset "${name}" guardado`);
+    };
+
+    $('#transferPresetBtn').onclick = () => $('#presetTransferDialog').showModal();
+    $('#closeTransferDialog').onclick = () => $('#presetTransferDialog').close();
+    function downloadJson(data, filename) {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: filename });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    $('#exportCustomPresetsBtn').onclick = () => {
+      const custom = getCustomPresets();
+      if (!custom.length) { showToast('No tienes presets guardados aún'); return; }
+      downloadJson({ app: 'juegos-jovenes-ibb', version: 2, presets: custom }, 'presets-juegos-ibb.json');
+      showToast(`Exportados ${custom.length} preset${custom.length === 1 ? '' : 's'}`);
+    };
+    $('#exportCurrentAsPresetBtn').onclick = () => {
+      const name = state.game.title || `Juego ${state.teamCount} Equipos`;
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'juego';
+      downloadJson({ app: 'juegos-jovenes-ibb', version: 2, presets: [{ id: Date.now().toString(), name, teamCount: state.teamCount, pointAmount: state.pointAmount, targetRounds: state.targetRounds, game: state.game, words: state.words, timer: state.timer }] }, `preset-${slug}.json`);
+      showToast('Juego actual exportado');
+    };
+    $('#importPresetsBtn').onclick = () => $('#importPresetsFile').click();
+    $('#importPresetsFile').onchange = e => {
+      const file = e.target.files?.[0]; e.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const p = JSON.parse(String(reader.result || ''));
+          const raw = Array.isArray(p) ? p : Array.isArray(p?.presets) ? p.presets : (p && p.name ? [p] : null);
+          if (!raw || !raw.length) { showToast('El archivo no contiene presets válidos'); return; }
+          const existing = getCustomPresets(); let added = 0;
+          raw.forEach((item, idx) => {
+            if (!item || typeof item !== 'object') return;
+            const g = item.game || {};
+            existing.push({
+              id: `${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+              name: String(item.name || 'Preset importado').slice(0, 32),
+              teamCount: Math.min(6, Math.max(2, Number(item.teamCount) || 4)),
+              pointAmount: Math.min(1000, Math.max(5, Number(item.pointAmount) || 10)),
+              targetRounds: [1, 2, 3, 5].includes(Number(item.targetRounds)) ? Number(item.targetRounds) : 3,
+              game: {
+                title: String(g.title || ''), description: String(g.description || ''),
+                questions: Array.isArray(g.questions) ? g.questions.map(q => ({ question: String(q.question || ''), answer: String(q.answer || '') })) : [],
+                ideas: Array.isArray(g.ideas) ? g.ideas.map(x => String(x || '')) : []
+              },
+              words: String(item.words || ''),
+              timer: { minutes: Math.min(2, Math.max(0, Number(item.timer?.minutes ?? 1) || 0)), seconds: Math.min(59, Math.max(0, Number(item.timer?.seconds ?? 0) || 0)) }
+            });
+            added++;
+          });
+          if (!added) { showToast('No se encontraron presets válidos'); return; }
+          saveCustomPresets(existing); renderPresetOptions(); $('#presetTransferDialog').close();
+          showToast(`Se importaron ${added} preset${added === 1 ? '' : 's'}`);
+        } catch (err) { showToast('Error al leer el archivo JSON'); }
+      };
+      reader.readAsText(file);
+    };
+
+    /* Navigation & Game Editor */
+    document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => {
+      document.querySelectorAll('.tab,.view').forEach(x => x.classList.remove('active'));
+      tab.classList.add('active'); $(`#${tab.dataset.view}`).classList.add('active');
+    });
+
+    function renderGame() {
+      $('#gameTitle').value = state.game.title; $('#gameDescription').value = state.game.description;
+      $('#questions').innerHTML = state.game.questions.map((x, i) => `
+        <div class="item">
+          <input data-field="question" data-index="${i}" placeholder="Pregunta" value="${escapeHtml(x.question)}">
+          <input data-field="answer" data-index="${i}" placeholder="Respuesta" value="${escapeHtml(x.answer)}">
+          <button class="delete" data-delete="question" data-index="${i}">×</button>
+        </div>`).join('');
+      $('#ideas').innerHTML = state.game.ideas.map((x, i) => `
+        <div class="item idea">
+          <input data-field="idea" data-index="${i}" placeholder="Escribe una idea u opción" value="${escapeHtml(x)}">
+          <button class="delete" data-delete="idea" data-index="${i}">×</button>
+        </div>`).join('');
+    }
+    $('#gameTitle').oninput = e => { state.game.title = e.target.value; save(); renderBanner(); };
+    $('#gameDescription').oninput = e => { state.game.description = e.target.value; save(); renderBanner(); };
+    $('#addQuestion').onclick = () => { state.game.questions.push({ question: '', answer: '' }); save(); renderGame(); renderQuestions(); };
+    $('#addIdea').onclick = () => { state.game.ideas.push(''); state.usedIdeas.push(false); save(); renderGame(); renderOptions(); };
+    $('#game').addEventListener('input', e => {
+      const i = e.target.dataset.index; if (i === undefined) return;
+      if (e.target.dataset.field === 'idea') { state.game.ideas[i] = e.target.value; save(); renderOptions(); }
+      else { state.game.questions[i][e.target.dataset.field] = e.target.value; save(); renderQuestions(); }
+    });
+    $('#game').addEventListener('click', e => {
+      const b = e.target.closest('[data-delete]'); if (!b) return;
+      const key = b.dataset.delete === 'question' ? 'questions' : 'ideas';
+      state.game[key].splice(+b.dataset.index, 1);
+      if (key === 'ideas') state.usedIdeas.splice(+b.dataset.index, 1);
+      else { revealedQuestions.clear(); activeQuestion = -1; }
+      save(); renderGame(); key === 'ideas' ? renderOptions() : renderQuestions();
+    });
+
+    /* Activities & Question Timer */
+    $('#scoreboard').addEventListener('click', e => {
+      const q = e.target.closest('[data-question]'); if (q) { setActiveQuestion(+q.dataset.question); return; }
+      const id = e.target.closest('[data-idea]');
+      if (id) {
+        const i = +id.dataset.idea; state.usedIdeas[i] = !state.usedIdeas[i]; save();
+        id.classList.toggle('used', state.usedIdeas[i]); id.setAttribute('aria-pressed', state.usedIdeas[i]);
+        return;
+      }
+      if (e.target.closest('#resetQuestions')) { qCountdown.stop(); revealedQuestions.clear(); activeQuestion = -1; renderQuestions(); return; }
+      if (e.target.closest('#startTimer')) qCountdown.toggle();
+    });
+    $('#scoreboard').addEventListener('change', e => {
+      if (!e.target.matches('#timerMinutes,#timerSeconds') || qCountdown.state.id) return;
+      const k = e.target.id === 'timerMinutes' ? 'minutes' : 'seconds';
+      state.timer[k] = k === 'minutes' ? Math.min(2, Math.max(0, +e.target.value || 0)) : Math.min(59, Math.max(0, +e.target.value || 0));
+      if (state.timer.minutes === 2) state.timer.seconds = 0;
+      e.target.value = state.timer[k];
+      if (state.timer.minutes === 2) $('#timerSeconds').value = 0;
+      save(); qCountdown.sync();
+    });
+
+    /* Randomizer */
+    const wordList = () => [...new Set($('#words').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean))];
+    function refreshWords() {
+      const words = wordList(), source = words.join('\n');
+      if (state.randomSource !== source) { state.remaining = []; state.randomSource = source; }
+      state.words = $('#words').value; save();
+      const count = state.remaining.length || words.length;
+      $('#remaining').textContent = words.length ? `${count} palabra${count === 1 ? '' : 's'} disponible${count === 1 ? '' : 's'} en este ciclo.` : 'Agrega palabras para comenzar.';
+    }
+    $('#words').value = state.words; $('#words').oninput = refreshWords;
+
+    function runDraw(restricted) {
+      if (isDrawing) return;
+      const words = wordList();
+      if (!words.length) { $('#chosen').textContent = 'Añade palabras'; return; }
+      if (restricted && !state.remaining.length) state.remaining = [...words];
+      const source = restricted ? state.remaining : words, picked = source[Math.floor(Math.random() * source.length)];
+      if (restricted) state.remaining.splice(state.remaining.indexOf(picked), 1);
+      isDrawing = true; $('#draw').disabled = true; $('#randomDraw').disabled = true;
+      $('.draw-buttons').querySelectorAll('button').forEach(b => b.textContent = 'Sorteando...');
+      $('#drawArea').classList.add('rolling'); $('#chosen').classList.add('rolling');
+      let ticks = 0;
+      drawSpinId = setInterval(() => { $('#chosen').textContent = words[Math.floor(Math.random() * words.length)]; if (ticks++ % 2 === 0) sfx('tick'); }, 75);
+      drawEndId = setTimeout(() => {
+        stopDraw(); $('#chosen').textContent = picked; $('#chosen').classList.add('picked');
+        setTimeout(() => $('#chosen').classList.remove('picked'), 500);
+        sfx('pick'); save(); refreshWords();
+      }, 1500);
+    }
+    $('#draw').onclick = () => runDraw(true);
+    $('#randomDraw').onclick = () => runDraw(false);
+
+    /* Finish Round & Game */
+    $('#finishRound').onclick = () => {
+      if (!confirm('¿Finalizar esta ronda y guardar los puntajes actuales?')) return;
+      const active = state.teams.slice(0, state.teamCount), result = leaders(active);
+      const allZero = result.max === 0, isTie = !allZero && result.winners.length > 1;
+      let winnerColor, winnerText;
+      if (allZero) {
+        winnerColor = 'var(--muted)'; winnerText = 'Sin puntos anotados';
+        $('#roundTitle').textContent = 'Ronda sin puntos';
+        $('#roundInfo').textContent = 'Ningún equipo sumó puntos en esta ronda. El resultado quedó guardado en el historial.';
+      } else if (isTie) {
+        winnerColor = 'var(--gold)'; winnerText = `Empate: ${result.winners.map(t => teamLabel(t)).join(' y ')}`;
+        $('#roundTitle').textContent = '🤝 ¡Empate en la ronda!';
+        $('#roundInfo').textContent = `${result.max} punto${result.max === 1 ? '' : 's'} · Pueden desempatar ahora o dejar la ronda empatada.`;
+      } else {
+        const w = result.winners[0]; winnerColor = palette[w.index]; winnerText = teamLabel(w);
+        $('#roundTitle').textContent = `¡Ronda ${state.rounds.length + 1} terminada!`;
+        $('#roundInfo').textContent = `${result.max} punto${result.max === 1 ? '' : 's'} · El resultado quedó guardado en el historial.`;
+      }
+      state.rounds.push({
+        number: state.rounds.length + 1, winnerText, winnerColor,
+        scores: active.map(t => ({ index: t.index, name: teamLabel(t), score: t.score, color: palette[t.index] }))
+      });
+      resolvedGameTie = null; save(); renderHistory();
+      $('#roundWinner').textContent = winnerText; $('#roundWinner').style.color = winnerColor;
+      lastRoundWinners = isTie ? result.winners.map(w => ({ index: w.index, name: teamLabel(w), color: palette[w.index] })) : [];
+      $('#tieBreakRound').hidden = !isTie; $('#roundDialog').showModal();
+      if (!allZero && !isTie) { sfx('win'); launchConfetti(false); } else if (isTie) sfx('pick');
+    };
+
+    $('#continueRound').onclick = () => {
+      state.teams.forEach(t => t.score = 0); undoStack = [];
+      save(); renderTeams(); updateUndoBtn(); $('#roundWinner').style.color = 'var(--gold)'; $('#roundDialog').close();
+    };
+
+    $('#finishGame').onclick = () => {
+      if (resolvedGameTie && resolvedGameTie.roundCount === state.rounds.length) {
+        $('#gameDialogTitle').textContent = '¡Tenemos campeón!';
+        $('#gameWinner').textContent = resolvedGameTie.winnerText; $('#gameWinner').style.color = resolvedGameTie.winnerColor;
+        $('#gameInfo').textContent = resolvedGameTie.info; $('#tieBreakGame').hidden = true; $('#gameDialog').showModal(); return;
+      }
+      const maxIdx = Math.max(state.teamCount - 1, ...state.rounds.flatMap(r => r.scores.map(s => s.index !== undefined ? s.index : -1)));
+      const totals = state.teams.slice(0, maxIdx + 1).map(team => ({
+        index: team.index, name: teamLabel(team), color: palette[team.index],
+        score: state.rounds.reduce((sum, r) => sum + (r.scores.find(s => s.index === team.index || (s.index === undefined && s.name === team.name))?.score || 0), 0)
+      }));
+      const result = leaders(totals), allZero = result.max === 0, isTie = !allZero && result.winners.length > 1;
+      if (allZero) {
+        $('#gameDialogTitle').textContent = 'Sin puntos acumulados';
+        $('#gameWinner').textContent = 'Empate en 0 puntos'; $('#gameWinner').style.color = 'var(--muted)';
+        $('#gameInfo').textContent = `No se registraron puntos en las ${state.rounds.length} rondas.`;
+        lastGameWinners = []; $('#tieBreakGame').hidden = true;
+      } else if (isTie) {
+        $('#gameDialogTitle').textContent = '🤝 ¡Empate final!';
+        $('#gameWinner').textContent = `Empate: ${result.winners.map(t => t.name).join(' y ')}`; $('#gameWinner').style.color = 'var(--gold)';
+        $('#gameInfo').textContent = `${result.max} punto${result.max === 1 ? '' : 's'} acumulado${result.max === 1 ? '' : 's'} en ${state.rounds.length} rondas.`;
+        lastGameWinners = result.winners.map(w => ({ index: w.index, name: w.name, color: w.color }));
+        $('#tieBreakGame').hidden = false; sfx('pick');
+      } else {
+        const w = result.winners[0];
+        $('#gameDialogTitle').textContent = '¡Tenemos ganador!';
+        $('#gameWinner').textContent = w.name; $('#gameWinner').style.color = w.color;
+        $('#gameInfo').textContent = `${result.max} punto${result.max === 1 ? '' : 's'} acumulado${result.max === 1 ? '' : 's'} en ${state.rounds.length} rondas.`;
+        lastGameWinners = []; $('#tieBreakGame').hidden = true; sfx('win'); launchConfetti(true);
+      }
+      $('#gameDialog').showModal();
+    };
+
+    $('#newGame').onclick = () => {
+      state.rounds = []; state.teams.forEach(t => t.score = 0); undoStack = []; resolvedGameTie = null;
+      save(); renderTeams(); renderHistory(); updateUndoBtn(); $('#gameWinner').style.color = 'var(--gold)'; $('#gameDialog').close();
+    };
+
+    /* Reliable Tie-Break */
+    function updateTieBreakState() {
+      const max = Math.max(...tieBreakTeams.map(t => t.score)), top = tieBreakTeams.filter(t => t.score === max);
+      const hasSingleLeader = max > 0 && top.length === 1, isPartialTie = max > 0 && top.length > 1;
+      $('#confirmTieBreak').disabled = !hasSingleLeader;
+      Array.from($('#tieBreakTeams').children).forEach((card, i) => {
+        const t = tieBreakTeams[i]; if (!t) return;
+        card.querySelector('.tiebreak-score').textContent = t.score;
+        card.querySelector('[data-tb-action="minus"]').disabled = t.score <= 0;
+        card.classList.toggle('leading', max > 0 && t.score === max);
+      });
+      const alertBox = $('#tieAlert');
+      if (isPartialTie) {
+        alertBox.hidden = false;
+        $('#tieAlertText').textContent = `⚠️ Siguen empatados con ${max} pt${max === 1 ? '' : 's'}: ${top.map(t => t.name).join(' y ')}.`;
+        const nb = $('#narrowTieBtn'); nb.hidden = top.length >= tieBreakTeams.length; nb.textContent = `⚡ Solo entre líderes (${top.length})`;
+      } else alertBox.hidden = true;
+      $('#tieBreakHint').textContent = hasSingleLeader
+        ? `Lidera ${top[0].name}. Pulsa «🏆 Confirmar ganador» o sigue sumando.`
+        : 'Suma puntos de la prueba o pulsa «🏆 Ganó el reto» en la tarjeta ganadora.';
+    }
+
+    function renderTieBreakTeams() {
+      $('#tieBreakTeams').innerHTML = tieBreakTeams.map((t, i) => `
+        <div class="tiebreak-card" style="--team:${t.color}">
+          <div class="tiebreak-name">${escapeHtml(t.name)}</div>
+          <strong class="tiebreak-score">${t.score}</strong>
+          <div class="point-controls">
+            <button type="button" class="round minus" data-tb-action="minus" data-tb-index="${i}" disabled>−</button>
+            <button type="button" class="round plus" data-tb-action="plus" data-tb-index="${i}">+</button>
+          </div>
+          <button type="button" class="tiebreak-direct" data-tb-win="${i}">🏆 Ganó el reto</button>
+        </div>`).join('');
+      updateTieBreakState();
+    }
+
+    function openTieBreak(winners, context) {
+      tieBreakContext = context;
+      tieBreakTeams = winners.map(w => ({ index: w.index, name: w.name, color: w.color || palette[w.index], score: 0 }));
+      $('#tieAlert').hidden = true;
+      $('#tieBreakSubtitle').textContent = context === 'round' ? 'Duelo por la victoria de esta ronda.' : '¡Duelo por el campeonato definitivo!';
+      $('#tieBreakBonusWrap').hidden = context !== 'round';
+      $('#tieBreakBonusCheck').checked = true;
+      $('#tieBreakBonusLabel').textContent = `Sumar bono de desempate al ganador (+${state.pointAmount} pts)`;
+      renderTieBreakTeams(); $('#tieBreakDialog').showModal();
+    }
+
+    function resolveTieBreakWithWinner(winner, methodText) {
+      if (tieBreakContext === 'round') {
+        const curr = state.rounds[state.rounds.length - 1], addBonus = $('#tieBreakBonusCheck').checked;
+        let bonusMsg = '';
+        if (curr) {
+          curr.winnerText = `${winner.name} (Desempate)`; curr.winnerColor = winner.color;
+          if (addBonus && !curr.tieBreakApplied) {
+            const match = curr.scores.find(s => s.index === winner.index);
+            if (match) match.score += state.pointAmount;
+            curr.tieBreakApplied = true; curr.tieBreakBonus = state.pointAmount;
+            bonusMsg = ` (+${state.pointAmount} pts sumados a la ronda)`;
+          }
+          save(); renderHistory();
+          $('#roundTitle').textContent = `¡Ronda ${curr.number} decidida!`;
+          $('#roundWinner').textContent = curr.winnerText; $('#roundWinner').style.color = curr.winnerColor;
+          $('#roundInfo').textContent = `${methodText}${bonusMsg}.`;
+        }
+        $('#tieBreakRound').hidden = true; $('#tieBreakDialog').close(); $('#roundDialog').showModal();
+        sfx('win'); launchConfetti(false);
+      } else {
+        const winnerText = `${winner.name} (Desempate)`, info = `¡Campeón definitivo! ${methodText}.`;
+        resolvedGameTie = { roundCount: state.rounds.length, winnerText, winnerColor: winner.color, info };
+        $('#gameDialogTitle').textContent = '¡Tenemos campeón!';
+        $('#gameWinner').textContent = winnerText; $('#gameWinner').style.color = winner.color;
+        $('#gameInfo').textContent = info; $('#tieBreakGame').hidden = true; $('#tieBreakDialog').close(); $('#gameDialog').showModal();
+        sfx('win'); launchConfetti(true);
+      }
+    }
+
+    $('#tieBreakTeams').addEventListener('click', e => {
+      const wb = e.target.closest('[data-tb-win]');
+      if (wb) { const w = tieBreakTeams[+wb.dataset.tbWin]; if (w) resolveTieBreakWithWinner(w, `${w.name} ganó el reto decisivo`); return; }
+      const b = e.target.closest('[data-tb-action]'); if (!b) return;
+      const i = +b.dataset.tbIndex, delta = b.dataset.tbAction === 'plus' ? 1 : -1;
+      const next = Math.max(0, tieBreakTeams[i].score + delta);
+      if (next === tieBreakTeams[i].score) return;
+      tieBreakTeams[i].score = next; sfx(delta > 0 ? 'plus' : 'minus'); updateTieBreakState();
+    });
+    $('#confirmTieBreak').onclick = () => {
+      const max = Math.max(...tieBreakTeams.map(t => t.score)), top = tieBreakTeams.filter(t => t.score === max);
+      if (max > 0 && top.length === 1) resolveTieBreakWithWinner(top[0], `Ganó la prueba ${top[0].score} pt${top[0].score === 1 ? '' : 's'}`);
+    };
+    $('#narrowTieBtn').onclick = () => { const max = Math.max(...tieBreakTeams.map(t => t.score)); tieBreakTeams = tieBreakTeams.filter(t => t.score === max).map(t => ({ ...t, score: 0 })); renderTieBreakTeams(); };
+    $('#retryTieBreakBtn').onclick = () => { tieBreakTeams.forEach(t => t.score = 0); updateTieBreakState(); };
+    $('#cancelTieBreak').onclick = () => { $('#tieBreakDialog').close(); tieBreakContext === 'round' ? $('#roundDialog').showModal() : $('#gameDialog').showModal(); };
+    $('#tieBreakDialog').addEventListener('cancel', e => { e.preventDefault(); $('#cancelTieBreak').click(); });
+    $('#tieBreakRound').onclick = () => { if (!lastRoundWinners.length) return; $('#roundDialog').close(); openTieBreak(lastRoundWinners, 'round'); };
+    $('#tieBreakGame').onclick = () => { if (!lastGameWinners.length) return; $('#gameDialog').close(); openTieBreak(lastGameWinners, 'game'); };
+
+    /* Undo & Reset */
+    $('#undoBtn').onclick = () => {
+      if (!undoStack.length) return;
+      const a = undoStack.pop();
+      if (state.teams[a.index]) {
+        const diff = a.prev - state.teams[a.index].score;
+        state.teams[a.index].score = a.prev; resolvedGameTie = null;
+        save(); renderTeams(); flashTeam(a.index, diff); sfx(diff >= 0 ? 'plus' : 'minus');
+      }
+      updateUndoBtn();
+    };
+
+    $('#resetAll').onclick = () => {
+      if (!confirm('⚠️ ¿Reiniciar TODO? Se borrarán puntajes, rondas, preguntas, ideas y configuración actual (tus presets guardados se conservan).')) return;
+      localStorage.removeItem('marcador-juegos');
+      qCountdown.stop(); quickCountdown.stop(); stopDraw();
+      Object.assign(state, JSON.parse(JSON.stringify(blank)), { soundMuted: state.soundMuted, quickTimerOpen: state.quickTimerOpen });
+      undoStack = []; revealedQuestions.clear(); activeQuestion = -1; resolvedGameTie = null;
+      ensureTeams(); save();
+      renderTeams(true); renderBanner(); renderGame(); renderHistory(); renderActivity();
+      syncQuickTimerUI(); updateHeaderTools();
+      $('#words').value = ''; $('#chosen').textContent = '¿Listos?';
+      refreshWords(); updateUndoBtn(); renderPresetOptions();
+      $('#gamePreset').value = ''; $('#deletePresetBtn').hidden = true;
+      showToast('Juego reiniciado');
+    };
+
+    /* Host Keyboard Shortcuts */
+    document.addEventListener('keydown', e => {
+      const tag = document.activeElement?.tagName;
+      const inInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable;
+      const dialogOpen = !!document.querySelector('dialog[open]');
+      if (e.key === 'Escape' && !dialogOpen && document.body.classList.contains('projector-mode')) { toggleProjectorMode(false); return; }
+      if (inInput || dialogOpen) return;
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.code === 'KeyZ') { e.preventDefault(); $('#undoBtn').click(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const onScoreboard = $('#scoreboard').classList.contains('active'), onRandomizer = $('#randomizer').classList.contains('active');
+      const m = /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
+      if (m && onScoreboard) { const idx = +m[1] - 1; if (idx < state.teamCount) { e.preventDefault(); adjustTeamScore(idx, e.shiftKey ? -state.pointAmount : state.pointAmount); } return; }
+      if (e.code === 'KeyZ' && onScoreboard) { e.preventDefault(); $('#undoBtn').click(); }
+      else if (e.code === 'KeyM') { e.preventDefault(); toggleProjectorMode(); }
+      else if (e.code === 'KeyT' && onScoreboard) { e.preventDefault(); $('#toggleTimerBtn').click(); }
+      else if (e.code === 'KeyS') { e.preventDefault(); $('#toggleSoundBtn').click(); }
+      else if (e.code === 'Space' && onRandomizer) { e.preventDefault(); runDraw(true); }
+    });
+
+    /* Init */
+    ensureTeams(); renderTeams(true); renderBanner(); renderGame(); renderHistory(); renderActivity();
+    syncQuickTimerUI(); updateHeaderTools(); updateUndoBtn(); refreshWords(); renderPresetOptions();
   </script>
 </body>
 </html>
