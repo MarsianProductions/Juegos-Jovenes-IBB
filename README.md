@@ -47,14 +47,6 @@
 - Protección en botón `Deshacer` para no registrar operaciones nulas cuando el equipo ya está en `0` puntos.
 - Sistema de notificaciones flotantes (`toast`) y limpieza integral de estados al cambiar de preset o reiniciar partida.
 
----
-
-## [2.0.0] - 2026-10-14
-### ⚡ Nuevo: Sistema de Desempate («Duelo Decisivo»)
-- Botón automático «⚡ Desempate» al registrar empate en rondas o juego final.
-- Modal exclusivo que aísla solo a los equipos empatados con contadores dedicados (+ / −) desde 0.
-- Opciones ante persistencia de empate: «Dejar en empate» o «Volver a decidir (reiniciar)».
-
 ### 👥 Distribución Geométrica de Equipos (Desktop y Tablet)
 - Reorganización visual a un máximo de 3 equipos por fila:
   - 6 equipos: 2 filas ordenadas de 3 equipos.
