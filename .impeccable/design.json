@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T16:35:00Z",
+  "title": "Design System: Coliseo · Jóvenes IBB",
+  "extensions": {
+    "colorMeta": {
+      "midnight-canvas": { "role": "neutral", "displayName": "Midnight Canvas", "canonical": "#080B1A", "tonalRamp": ["#060915", "#080B1A", "#0A0E22", "#111632", "#1B2452", "#2D366B", "#6B78B8", "#B9C3EC"] },
+      "ocean-blue": { "role": "primary", "displayName": "Ocean Blue", "canonical": "#2E5AD9", "tonalRamp": ["#0B173D", "#14296B", "#1F3F9E", "#2E5AD9", "#4E78EB", "#7DD3FC", "#BAE6FD", "#EEF8FF"] },
+      "royal-purple": { "role": "secondary", "displayName": "Royal Purple", "canonical": "#6648D6", "tonalRamp": ["#1C1245", "#311F78", "#4B30AE", "#6648D6", "#836BE5", "#A5B4FC", "#C7D2FE", "#EEF2FF"] },
+      "crimson-alert": { "role": "tertiary", "displayName": "Crimson Alert", "canonical": "#B82E4C", "tonalRamp": ["#2D0810", "#52101F", "#7D1A30", "#9E233E", "#B82E4C", "#D6526E", "#EA8A9E", "#FCD9E0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Bricolage Grotesque Display", "purpose": "Cartel del juego activo y marcadores numéricos de equipo." },
+      "headline": { "displayName": "Bricolage Grotesque Header", "purpose": "Título principal Coliseo y diálogos." },
+      "body": { "displayName": "Figtree UI", "purpose": "Controles, preguntas, listas y etiquetas interactivas." }
+    },
+    "shadows": [
+      { "name": "panel-elevation", "value": "0 12px 28px rgba(0, 0, 0, .34)", "purpose": "Elevación neutra de tarjetas de equipo y paneles." },
+      { "name": "tactile-button", "value": "0 4px 12px rgba(0, 0, 0, .3)", "purpose": "Botones físicos de alto contraste sin halos coloreados." },
+      { "name": "poster-elevation", "value": "0 16px 32px rgba(0, 0, 0, .4)", "purpose": "Cartel protagonista del juego." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Transiciones rápidas de respuesta táctil y diálogos." },
+      { "name": "aurora-drift", "value": "20s–32s ease-in-out infinite", "purpose": "Desplazamiento orgánico lento de las bandas de aurora boreal azul-púrpura." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "920px" },
+      { "name": "mobile", "value": "680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de confirmación en azul océano (#2E5AD9) con texto blanco.",
+      "html": "<button class=\"ds-btn-primary\">Finalizar ronda</button>",
+      "css": ".ds-btn-primary{background:#2E5AD9;color:#FFFFFF;border:2px solid #7DD3FC;border-radius:13px;padding:14px 28px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.34);transition:transform .14s cubic-bezier(.16,1,.3,1),filter .14s ease}.ds-btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06)}.ds-btn-primary:focus-visible{outline:3px solid #A5B4FC;outline-offset:2px}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Botón destructivo de alto contraste.",
+      "html": "<button class=\"ds-btn-danger\">Reiniciar todo</button>",
+      "css": ".ds-btn-danger{background:#B82E4C;color:#FFFFFF;border:2px solid #090C1C;border-radius:11px;padding:9px 14px;font-weight:800;font-size:.84rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}.ds-btn-danger:hover{transform:translateY(-2px);filter:brightness(1.06)}.ds-btn-danger:focus-visible{outline:3px solid #A5B4FC;outline-offset:2px}"
+    },
+    {
+      "name": "Game Poster Banner",
+      "kind": "custom",
+      "refersTo": "poster-banner",
+      "description": "Cartel oscuro azul-púrpura limpio sin formas decorativas que invadan el texto ni la cápsula de ronda.",
+      "html": "<div class=\"ds-poster\"><div><h2>Desafío de Campamento</h2><p>Pruebas rápidas de destreza por rondas.</p></div><span class=\"ds-meta\">Ronda 1 · Meta 3</span></div>",
+      "css": ".ds-poster{background:linear-gradient(135deg,#191E48 0%,#271E54 100%);color:#F2F4FF;border:2px solid #5F68C9;border-radius:20px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 16px 32px rgba(0,0,0,.4)}.ds-poster h2{margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;line-height:1.05;color:#FFFFFF}.ds-poster p{margin:0;color:#C9D1F5;font-weight:700}.ds-meta{background:#0A0E22;color:#A5B4FC;border:1px solid #414B8E;padding:9px 16px;border-radius:12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;white-space:nowrap}"
+    },
+    {
+      "name": "Team Score Card",
+      "kind": "card",
+      "refersTo": "team-card",
+      "description": "Tarjeta de puntaje por equipo con franja superior de color e ícono editable.",
+      "html": "<article class=\"ds-team\"><div class=\"ds-team-head\"><span>🦁</span><strong>Equipo 1</strong></div><div class=\"ds-score\">120</div><div class=\"ds-ctrls\"><button class=\"ds-m\">−</button><button class=\"ds-p\">+</button></div></article>",
+      "css": ".ds-team{background:rgba(17,22,50,.88);border:2px solid #2D366B;border-top:8px solid #7DD3FC;border-radius:18px;padding:20px;text-align:center;color:#F2F4FF;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 12px 28px rgba(0,0,0,.34)}.ds-team-head{display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:2px solid #2D366B;width:100%;justify-content:center}.ds-score{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:3.5rem;color:#7DD3FC;line-height:1}.ds-ctrls{display:flex;gap:10px}.ds-m,.ds-p{width:50px;height:42px;border-radius:11px;border:2px solid #090C1C;font-weight:800;font-size:1.3rem}.ds-m{background:#1B2452;color:#fff;border-color:#465599}.ds-p{background:#7DD3FC;color:#090C1C}"
+    },
+    {
+      "name": "Section Tab Rail",
+      "kind": "nav",
+      "description": "Selector de secciones de alto contraste.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab active\">Puntajes</button><button class=\"ds-tab\">Juego</button><button class=\"ds-tab\">Randomizador</button></nav>",
+      "css": ".ds-tabs{display:inline-flex;gap:8px;padding:6px;background:#0A0E22;border:2px solid #2D366B;border-radius:15px}.ds-tab{padding:10px 18px;border-radius:10px;border:2px solid transparent;background:transparent;color:#B9C3EC;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;cursor:pointer}.ds-tab.active{background:#6648D6;color:#FFFFFF;border-color:#A5B4FC}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Arena Nocturna bajo Aurora Azul-Púrpura",
+    "overview": "El sistema visual combina una base oscura suave en azul medianoche (#080B1A) y púrpura crepuscular (#6648D6 / #271E54) animada por bandas lentas de aurora boreal en tonos azul y violeta, manteniendo el cartel limpio sin adornos superpuestos sobre textos y deshabilitando el cronómetro rápido superior cuando existen preguntas activas.",
+    "keyCharacteristics": [
+      "Lienzo #080B1A con bandas animadas de aurora boreal en azul y púrpura",
+      "Cartel limpio azul-púrpura libre de kickers y formas superpuestas",
+      "Botones opacos suaves (#2E5AD9 y #6648D6) con texto blanco de alto contraste",
+      "El botón Cronómetro superior queda deshabilitado cuando el juego tiene preguntas con reloj integrado"
+    ],
+    "rules": [
+      { "name": "The Clean Banner Rule", "body": "Ningún adorno gráfico ni pseudo-elemento flota sobre títulos, descripciones o cápsulas de ronda.", "section": "colors" },
+      { "name": "The Single Timer Rule", "body": "Cuando existen preguntas con temporizador integrado, el botón superior de Cronómetro se deshabilita para evitar duplicar relojes.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mantener contraste mínimo 4.5:1 en todos los textos y botones.",
+      "Do usar font-variant-numeric: tabular-nums en todos los puntajes, cronómetros y contadores de listas.",
+      "Do respetar prefers-reduced-motion para desactivar movimiento de aurora si el usuario lo solicita."
+    ],
+    "donts": [
+      "Don't agregar pseudo-elementos flotantes sobre texto o badges.",
+      "Don't anidar tarjetas con borde y sombra dentro de otros paneles con borde y sombra.",
+      "Don't activar el cronómetro rápido cuando ya existe el cronómetro automático en la sección de Preguntas."
+    ]
+  }
+}
