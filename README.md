@@ -1,7 +1,7 @@
 # 📋 Historial de Cambios
 
 ## [3.0.0] - 2026-12-02
-### 👑 Rebranding a «Coliseo» y Renovación Visual con Aurora Boreal
+### 👑 Rebranding a «Coliseo» y Renovación Visual
 - Renombrado oficial de la aplicación de *Juegos Jóvenes IBB* a **Coliseo**, conservando la insignia `JÓVENES IBB` en recuadro limpio sin trazo (solo color de relleno) junto al titular principal.
 - Nueva paleta nocturna suave de alto contraste basada en azul medianoche (`#080B1A`), superficies índigo (`#111632` / `#0A0E22`), azul océano (`#2E5AD9`), púrpura crepuscular (`#6648D6`) y lavanda suave (`#A5B4FC`).
 - Nuevo fondo animado **Aurora Boreal** en capas GPU (`auroraFlowA`, `auroraFlowB`, `auroraFlowC`) con respeto automático a `prefers-reduced-motion`.
